@@ -1,0 +1,28 @@
+/* NUBARA dark theme (homepage). Remove the <link> to dark.css to go back to the light look. */
+body { background: var(--navy-deep); color: var(--cream); }
+#services, #check { background: var(--navy-deep); }
+#sales { background: var(--navy); }
+#why { background: linear-gradient(180deg, rgba(18,29,53,.92) 0%, rgba(18,29,53,.86) 55%, rgba(18,29,53,.78) 100%), url(savannah-riverfront.jpg) center 70% / cover no-repeat, var(--navy-deep); }
+#services h2, #services h3, #sales h2, #why h2, #why h3, #check h2, #check h3 { color: var(--cream); }
+#services .section-head .eyebrow, #sales .eyebrow, #why .section-head .eyebrow, #check .eyebrow { color: var(--gold); }
+#services .section-head p, #sales .sales-copy p, #sales p, #why .section-head p, #check p { color: rgba(255,248,231,.78); }
+.service { background: var(--navy-soft); border-color: rgba(201,162,39,.28); box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+.service p, .service li { color: rgba(255,248,231,.80); }
+.service h3 { color: var(--cream); }
+.svc-best { background: rgba(18,29,53,.55); color: rgba(255,248,231,.80); }
+.svc-best b, .svc-best strong { color: var(--gold-soft); }
+.svc-foot, .svc-foot * { color: var(--cream); border-color: rgba(255,248,231,.14); }
+.svc-foot a { color: var(--gold); }
+.why { background: rgba(36,54,92,.85); border-color: rgba(201,162,39,.28); }
+.why h3 { color: var(--cream); }
+.why p { color: rgba(255,248,231,.80); }
+.check-list li { color: rgba(255,248,231,.88); }
+.check-list li::before { box-shadow: inset 0 0 0 4px var(--navy-deep); }
+.check-form p, .sales-form p { color: var(--muted); }
+.cta-band, .score-band { border: 1px solid rgba(201,162,39,.35); }
+.step h3, .step h3 a.step-link { color: var(--navy); }
+#sales form p, #check form p, #sales form p a, #check form p a { color: var(--muted); }
+#sales form p a, #check form p a { color: var(--navy); }
+#services .svc-foot span, #services .svc-foot b, #services .svc-foot strong { color: var(--cream); }
+#services .svc-foot strong, #services .svc-foot b { color: var(--gold-soft); }
+#services .svc-foot a { color: var(--gold); }

@@ -408,3 +408,4 @@ section { padding: 96px 0; }
 .fn-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-soft); margin-bottom: 10px; }
 .founder-note blockquote { margin: 0; font-size: 17px; line-height: 1.6; font-style: italic; color: rgba(255,248,231,.92); }
 .founder-note figcaption { margin-top: 12px; font-weight: 700; font-size: 14px; color: var(--gold); }
+.step h3 a.step-link { color: inherit; text-decoration: none; } .step h3 a.step-link:hover { text-decoration: underline; }
