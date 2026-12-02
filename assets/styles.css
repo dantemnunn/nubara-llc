@@ -414,3 +414,16 @@ section { padding: 96px 0; }
 .hero-usp b { color: var(--gold-soft); }
 .hero-usp { text-wrap: pretty; width: fit-content; max-width: 620px; }
 .ft-label { display: block; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); opacity: .85; margin-bottom: 1px; }
+.pk-price.pk-custom { font-size: 24px; line-height: 1.2; }
+/* Packages: two rows (Dec 2) */
+#packages .pk-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+#packages .pk-grid-monthly { grid-template-columns: repeat(3, 1fr); margin-top: 22px; }
+#packages .pk-feature { grid-column: auto; transform: none; }
+#packages .pk-card { padding: 20px 18px; }
+#packages .pk-name { font-size: 16px; } #packages .pk-price { font-size: 30px; } #packages .pk-price.pk-custom { font-size: 26px; }
+#packages .pk-list, #packages .pk-feature ul { font-size: 14px; } #packages .pk-card p { font-size: 14px; }
+#packages .pk-card .btn { font-size: 14.5px; padding: 11px 10px; }
+.pk-from { font-size: .5em; font-weight: 600; opacity: .7; margin-right: 2px; }
+.pk-setup-light { color: var(--muted); font-size: 13px; }
+@media (max-width: 1000px) { #packages .pk-grid { grid-template-columns: 1fr 1fr; } #packages .pk-grid-monthly { grid-template-columns: 1fr 1fr; } #packages .pk-grid-monthly .pk-feature { grid-column: 1 / -1; } }
+@media (max-width: 560px) { #packages .pk-grid, #packages .pk-grid-monthly { grid-template-columns: 1fr; } }
