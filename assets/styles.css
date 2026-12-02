@@ -413,3 +413,4 @@ section { padding: 96px 0; }
 .hero-usp { font-style: italic; font-size: clamp(19px, 1.9vw, 24px); color: var(--cream); max-width: 660px; margin: 22px 0 4px; padding: 16px 20px; border-left: 4px solid var(--gold); background: rgba(18,29,53,.55); border-radius: 0 14px 14px 0; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 .hero-usp b { color: var(--gold-soft); }
 .hero-usp { text-wrap: pretty; width: fit-content; max-width: 620px; }
+.ft-label { display: block; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); opacity: .85; margin-bottom: 1px; }
