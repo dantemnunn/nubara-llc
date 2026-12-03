@@ -1,0 +1,26 @@
+# HubSpot setup record (Phase 2) — internal, not linked from the site
+
+Portal ID: 247321961 (region na2)
+
+## Contact properties (custom)
+| Property label | Internal name | Type | Option values |
+|---|---|---|---|
+| Inquiry type | inquiry_type | dropdown | free_visibility_check, sales_inquiry, partner_application, visibara_quiz_request |
+| How did you hear about us | how_did_you_hear_about_us | dropdown | email, facebook, google, referral, visibara_quiz, other |
+| Preferred Contact Method | preferred_contact_method | dropdown | call, text, email |
+| City and state | city_and_state | single-line text | — |
+
+Built-in: firstname, lastname, email, phone, company, website, message.
+
+## Forms
+| Form | Form ID | Follow-up email | Workflow |
+|---|---|---|---|
+| NUBARA – Free Visibility Check (website) | b59f9b50-c8b3-44cd-a084-536caee72258 | NUBARA – Confirmation – Free Visibility Check | OFF (until controlled test) |
+
+Form settings: create contact for unknown emails ON, pre-populate OFF, lifecycle Lead, inquiry_type hidden (default free_visibility_check).
+
+## Confirmation emails (unpublished drafts)
+- Free Visibility Check: 440612857561
+- Sales Inquiry: 440629234382
+- Partner Application: 440618856178
+- Visibara Quiz Request: 440629234386
