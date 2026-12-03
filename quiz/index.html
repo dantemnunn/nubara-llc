@@ -47,6 +47,17 @@
   @media (min-width:640px){.card{padding:34px 38px}.hero h1{font-size:40px}.hero{padding:44px 24px 104px}}
   h1:focus,h2:focus{outline:none}
 
+  .lead-box{margin-top:18px;background:#FFFCF3;border:1.5px solid #E4DAC0;border-radius:16px;padding:22px 18px}
+  .lead-box h3{margin:6px 0 6px;font-family:Montserrat,sans-serif;font-size:20px;color:var(--navy)}
+  .lead-box>p{margin:0 0 14px;font-size:15px;color:var(--muted);line-height:1.5}
+  .lead-box form{display:grid;gap:12px}
+  .lead-box label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--navy)}
+  .lead-box input[type=text],.lead-box input[type=email],.lead-box input[type=tel]{font:inherit;font-size:16px;font-weight:400;padding:12px 14px;border:1.5px solid #E4DAC0;border-radius:12px;background:#fff;color:var(--navy)}
+  .lead-box input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.2)}
+  .lead-box .opt{font-weight:400;color:var(--muted)}
+  .lead-box .hp{position:absolute;left:-9999px}
+  .lead-box .form-note{font-size:12.5px;color:var(--muted);margin:0}
+  .lead-box .form-status{margin:0;font-size:14px}.lead-box .form-status.err{color:#B3261E}
   /* Start screen */
   .areas{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 22px}
   .area{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.25}
@@ -129,6 +140,7 @@
 
 <footer>© 2026 NUBARA Group · <a href="../">nubaragroup.com</a> · A quick self-check, not a full audit.</footer>
 
+<script src="../assets/nubara-forms.js"></script>
 <script>
 (function(){
   "use strict";
@@ -276,8 +288,30 @@
     cta.appendChild(el("h3",null,"Want the full picture?"));
     cta.appendChild(el("p",null,"We check your Google profile and reviews, website, social pages, AI search answers, and whether you're listed on key directories, then score you out of 100 with a clear list of what to fix first."));
     var a = el("a",{"class":"btn",href:SCORE_URL}); a.innerHTML = "Get your Visibara Score " + ICONS.arrow; cta.appendChild(a);
-    var c = el("div",{"class":"center"}); c.appendChild(el("a",{"class":"link",href:CHECK_URL},"Not ready? Get a free Visibility Check")); cta.appendChild(c);
+    var c = el("div",{"class":"center"}); c.appendChild(el("a",{"class":"link",href:"#lead"},"Not ready? Get a Free Visibility Check from our team")); cta.appendChild(c);
     app.appendChild(cta);
+    var lead = el("div",{"class":"lead-box",id:"lead"});
+    lead.innerHTML = '<span class="label">Optional &middot; Free</span><h3>Want our team to take a look?</h3>' +
+      '<p>Request a Free Visibility Check. We review your business by hand and reply within 1 business day. Your quiz result above stays yours either way.</p>' +
+      '<form id="quiz-lead" action="https://api.web3forms.com/submit" method="POST" novalidate>' +
+      '<input type="hidden" name="access_key" value="8284ff2a-1e39-4fea-b496-b6483963de7b"><input type="hidden" name="from_name" value="NUBARA Website">' +
+      '<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<input type="hidden" name="quiz_result"><input type="hidden" name="heard_about_us" value="Visibara Quiz">' +
+      '<label>Your name<input type="text" name="name" autocomplete="name" required></label>' +
+      '<label>Business name<input type="text" name="business_name" autocomplete="organization" required></label>' +
+      '<label>Email<input type="email" name="email" autocomplete="email" inputmode="email" required></label>' +
+      '<label><span>Phone <span class="opt">(optional)</span></span><input type="tel" name="phone" autocomplete="tel" inputmode="tel"></label>' +
+      '<label><span>City and state <span class="opt">(optional)</span></span><input type="text" name="city_state" placeholder="Atlanta, GA"></label>' +
+      '<button type="submit" class="btn">Request My Free Visibility Check</button>' +
+      '<p class="form-note">By submitting, you agree we may contact you about your request. See our <a href="https://www.nubaragroup.com/privacy-policy.html">Privacy Policy</a>.</p>' +
+      '<p class="form-status" role="status" aria-live="polite"></p></form>';
+    app.appendChild(lead);
+    lead.querySelector('[name=quiz_result]').value = r.title;
+    if (window.NubaraForm) NubaraForm(lead.querySelector("form"), {
+      service: "Free Visibility Check (from Visibara Quiz)",
+      subject: function(d){ return "Free Visibility Check (Visibara Quiz): " + (d.business_name||"New request") + (d.city_state ? " (" + d.city_state + ")" : ""); },
+      success: function(d){ return { title: "Request received!", body: "Thanks, " + (String(d.name||"").trim().split(/\s+/)[0]||"there") + ". Our team will review " + (d.business_name||"your business") + " and reach out within 1 business day.", nextHref: SCORE_URL, nextText: "See the $149 Visibara Score" }; }
+    });
     var rt = el("div",{"class":"retake"}); var again = el("button",{"class":"textbtn",type:"button"},"↻ Retake the quiz");
     again.addEventListener("click",function(){ app.removeAttribute("data-result"); choices=[]; step=-1; render(); window.scrollTo(0,0); });
     rt.appendChild(again); app.appendChild(rt);
