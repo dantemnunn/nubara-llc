@@ -127,6 +127,7 @@
   </div>
 </footer>
 
+<script src="../assets/nubara-forms.js"></script>
 <script>
 /* ===== PARTNER PROGRAM NUMBERS: change only these (leadership decides) ===== */
 var PP = {
@@ -157,17 +158,10 @@ var PP = {
     d.querySelector('.you').innerHTML = (p.earnText ? p.earnText : '$' + earn.toFixed(2).replace(/\.00$/, '')) + '<small>You earn</small>';
     box.appendChild(d);
   });
-  var f = document.getElementById('partner-form');
-  var st = f.querySelector('.form-status'), btn = f.querySelector('button[type=submit]');
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!f.checkValidity()) { st.textContent = 'Please fill in your name, email, phone, city and network, and agree to the rules.'; st.className = 'form-status err'; f.reportValidity(); return; }
-    btn.disabled = true; btn.textContent = 'Sending...'; st.textContent = ''; st.className = 'form-status';
-    fetch(f.action, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(f))) })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.success !== false, j: j }; }); })
-      .then(function (x) { if (x.ok) { f.reset(); st.textContent = "Thank you! We received your application and will reply within 2 business days."; st.className = 'form-status ok'; } else { throw new Error('error'); } })
-      .catch(function () { st.innerHTML = 'Something went wrong. Please email <a href="mailto:clients@nubaragroup.com">clients@nubaragroup.com</a> or call or text <a href="tel:+14707980045">470-798-0045</a>.'; st.className = 'form-status err'; })
-      .finally(function () { btn.disabled = false; btn.textContent = 'Apply to Become a Partner'; });
+  NubaraForm(document.getElementById('partner-form'), {
+    service: 'Partner Program Application',
+    subject: function (d) { return 'Partner Application: ' + (d.name || 'New applicant') + (d.city_state ? ' (' + d.city_state + ')' : ''); },
+    success: function (d) { return { title: 'Application received!', body: 'Thanks, ' + (String(d.name||'').trim().split(/\s+/)[0] || 'there') + '. We will review your application and reply within 2 business days with next steps and your referral code if approved.' }; }
   });
 })();
 </script>
