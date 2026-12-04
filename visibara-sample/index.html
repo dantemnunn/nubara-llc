@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sample Visibara Score Report (Demonstration) | NUBARA Group</title>
+  <meta name="description" content="A demonstration Visibara Score report for a fictional business, showing what a $149 Visibara Score includes.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://www.nubaragroup.com/visibara-sample/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <style>
+    .demo-bar { background: #A3261B; color: #fff; text-align: center; font-weight: 700; font-size: 14.5px; letter-spacing: .02em; padding: 10px 16px; position: sticky; top: 0; z-index: 50; }
+    .rp { max-width: 920px; margin: 0 auto; padding: 44px 22px 70px; }
+    .rp-head { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background: var(--navy); color: var(--cream); border-radius: 22px; padding: 32px; border-top: 4px solid var(--gold); position: relative; overflow: hidden; }
+    .rp-head::after { content: "DEMO"; position: absolute; right: -14px; bottom: -26px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 110px; color: rgba(255,255,255,.05); letter-spacing: .05em; pointer-events: none; }
+    .rp-head .eyebrow { margin-bottom: 8px; }
+    .rp-head h1 { font-size: clamp(26px, 3.6vw, 36px); font-weight: 800; color: #fff; }
+    .rp-head p { margin: 8px 0 0; color: rgba(255,248,231,.78); font-size: 15px; }
+    .rp-score { text-align: center; }
+    .rp-ring { width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--gold) calc(var(--v) * 1%), rgba(255,248,231,.14) 0); }
+    .rp-ring div { width: 104px; height: 104px; border-radius: 50%; background: var(--navy); display: grid; place-items: center; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 38px; color: #fff; line-height: 1; }
+    .rp-ring small { display: block; font-size: 13px; font-weight: 600; color: var(--gold-soft); margin-top: 4px; }
+    .rp-score .lbl { margin-top: 8px; font-size: 13px; color: var(--gold-soft); font-weight: 600; }
+    .rp h2 { font-size: 22px; font-weight: 800; margin: 40px 0 6px; }
+    .rp .sub { color: var(--muted); margin: 0 0 16px; }
+    .rp-cats { display: grid; gap: 12px; }
+    .rp-cat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+    .rp-cat-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .rp-cat h3 { font-size: 17px; margin: 0; }
+    .rp-cat .pts { font-family: "Montserrat", sans-serif; font-weight: 800; color: var(--navy); white-space: nowrap; }
+    .rp-bar { height: 8px; border-radius: 99px; background: rgba(27,42,74,.08); margin: 10px 0 10px; overflow: hidden; }
+    .rp-bar span { display: block; height: 100%; background: var(--gold); border-radius: 99px; }
+    .rp-cat ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+    .rp-cat li { margin: 3px 0; }
+    .rp-cat .ok { color: #1F7A3A; } .rp-cat .gap { color: #A3261B; }
+    .rp-fixes { counter-reset: fx; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .rp-fixes li { counter-increment: fx; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 14px; padding: 16px 18px 16px 58px; position: relative; }
+    .rp-fixes li::before { content: counter(fx); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: var(--gold); font-weight: 800; display: grid; place-items: center; font-size: 14px; }
+    .rp-fixes b { display: block; color: var(--navy); }
+    .rp-fixes span { color: var(--muted); font-size: 15px; }
+    .rp-fixes em { display: inline-block; margin-top: 6px; font-style: normal; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #9A7A14; }
+    .rp-note { margin-top: 36px; background: rgba(163,38,27,.06); border: 1px solid rgba(163,38,27,.3); border-radius: 14px; padding: 16px 18px; font-size: 14.5px; color: var(--ink); }
+    .rp-cta { margin-top: 30px; background: var(--navy); color: var(--cream); border-radius: 20px; padding: 28px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
+    .rp-cta p { margin: 4px 0 0; color: rgba(255,248,231,.78); font-size: 14.5px; max-width: 520px; }
+    .rp-cta h3 { color: #fff; margin: 0; font-size: 20px; }
+    @media (max-width: 640px) { .rp-head { grid-template-columns: 1fr; } .rp-score { justify-self: start; } }
+  </style>
+</head>
+<body>
+<div class="demo-bar" role="note">DEMONSTRATION REPORT &middot; Fictional business &middot; Not a real customer and not real results</div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../" aria-label="NUBARA home"><img src="../assets/logo-light.png" alt="NUBARA"><span class="brand-tag">Brand Today. Grow Tomorrow.</span></a>
+    <a class="btn btn-gold" href="../#score">Get My Visibara Score</a>
+  </div>
+</header>
+
+<main class="rp">
+  <section class="rp-head" aria-label="Report summary">
+    <div>
+      <span class="eyebrow">Visibara Score &middot; Sample report</span>
+      <h1>Sample Corner Bakery <span style="font-weight:600;font-size:.6em;color:var(--gold-soft)">(fictional)</span></h1>
+      <p>Example City, USA &middot; Bakery &amp; caf&eacute;</p>
+      <p>This page shows the format and type of findings in a Visibara Score. The business, scores and findings below are invented for illustration.</p>
+    </div>
+    <div class="rp-score">
+      <div class="rp-ring" style="--v:58"><div><span>58<small>of 100</small></span></div></div>
+      <div class="lbl">Overall visibility</div>
+    </div>
+  </section>
+
+  <h2>Score breakdown</h2>
+  <p class="sub">Each area is scored on what customers and AI search actually see today.</p>
+  <div class="rp-cats">
+    <div class="rp-cat">
+      <div class="rp-cat-top"><h3>Google Business Profile &amp; reviews</h3><span class="pts">20 / 35</span></div>
+      <div class="rp-bar"><span style="width:57%"></span></div>
+      <ul>
+        <li class="ok">Profile is claimed and verified</li>
+        <li class="gap">Primary category is too broad ("Store" instead of "Bakery")</li>
+        <li class="gap">Holiday hours missing; no photos added in the last 6 months</li>
+        <li class="gap">Recent reviews have no owner replies</li>
+      </ul>
+    </div>
+    <div class="rp-cat">
+      <div class="rp-cat-top"><h3>Website</h3><span class="pts">15 / 25</span></div>
+      <div class="rp-bar"><span style="width:60%"></span></div>
+      <ul>
+        <li class="ok">Site loads on mobile and has a working phone link</li>
+        <li class="gap">Menu is a PDF that Google can't read well</li>
+        <li class="gap">No page title or description mentioning the city</li>
+      </ul>
+    </div>
+    <div class="rp-cat">
+      <div class="rp-cat-top"><h3>Social pages</h3><span class="pts">10 / 15</span></div>
+      <div class="rp-bar"><span style="width:67%"></span></div>
+      <ul>
+        <li class="ok">Instagram is active with regular posts</li>
+        <li class="gap">Facebook page shows old hours that conflict with Google</li>
+      </ul>
+    </div>
+    <div class="rp-cat">
+      <div class="rp-cat-top"><h3>AI search answers</h3><span class="pts">5 / 15</span></div>
+      <div class="rp-bar"><span style="width:33%"></span></div>
+      <ul>
+        <li class="gap">Not mentioned when AI assistants are asked for bakeries in the area</li>
+        <li class="gap">Business details are inconsistent across sites, which lowers AI confidence</li>
+      </ul>
+    </div>
+    <div class="rp-cat">
+      <div class="rp-cat-top"><h3>Listings &amp; consistency</h3><span class="pts">8 / 10</span></div>
+      <div class="rp-bar"><span style="width:80%"></span></div>
+      <ul>
+        <li class="ok">Name, address and phone match on major directories</li>
+        <li class="gap">One directory still lists an old phone number</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Top fixes, ranked</h2>
+  <p class="sub">Ordered by how much each one is likely to help customers find you, easiest first where impact is equal.</p>
+  <ol class="rp-fixes">
+    <li><b>Change the Google primary category to "Bakery" and add holiday hours</b><span>The category decides which searches you appear in. Takes about 10 minutes.</span><br><em>Do it yourself or: Google Listing Fix</em></li>
+    <li><b>Reply to recent reviews and add 10 current photos</b><span>Fresh activity and owner replies are signals customers and Google notice.</span><br><em>Do it yourself or: Google Listing Fix</em></li>
+    <li><b>Fix the old hours on Facebook and the old phone number on the directory listing</b><span>Matching details everywhere helps both Google and AI search trust your information.</span><br><em>Do it yourself</em></li>
+    <li><b>Put the menu on the website as text, and add the city to the page title</b><span>Lets search engines and AI read what you sell and where.</span><br><em>Do it yourself or: One-Page Website</em></li>
+  </ol>
+
+  <div class="rp-note"><strong>About this sample:</strong> "Sample Corner Bakery" is a fictional business created by NUBARA to show the report format. It is not a customer, and none of these scores or findings describe a real business. Your report will be based on your own business and may be laid out differently.</div>
+
+  <div class="rp-cta">
+    <div><h3>Get your own Visibara Score &middot; $149</h3><p>Delivered within 1 business day of purchase. If it isn't delivered within 2 business days, you get a full refund.</p></div>
+    <a class="btn btn-gold" href="../#score">Get My Visibara Score</a>
+  </div>
+</main>
+
+<footer class="site-footer" style="padding-top:28px">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>&copy; 2026 NUBARA Group, operated by NUBARA LLC, a Georgia limited liability company. All rights reserved.</span>
+      <span><a href="../">Home</a><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms-of-service.html">Terms of Service</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

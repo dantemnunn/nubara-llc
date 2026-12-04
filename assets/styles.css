@@ -428,3 +428,25 @@ section { padding: 96px 0; }
 @media (max-width: 1000px) { #packages .pk-grid { grid-template-columns: 1fr 1fr; } #packages .pk-grid-monthly { grid-template-columns: 1fr 1fr; } #packages .pk-grid-monthly .pk-feature { grid-column: 1 / -1; } }
 @media (max-width: 560px) { #packages .pk-grid, #packages .pk-grid-monthly { grid-template-columns: 1fr; } }
 .vs-policy { font-size: 13.5px; opacity: .78; margin-top: 8px; }
+
+/* Visibara Score: policy, secure checkout, sample link, FAQ (review branch) */
+.vs-card-policy { font-size: 13.5px; line-height: 1.45; color: var(--muted); margin: 12px 0 0; }
+.vs-secure { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.vs-secure svg { flex: 0 0 auto; color: var(--gold); }
+.vs-secure-light { color: rgba(255, 248, 231, .75); margin: 0; justify-content: center; }
+.vs-sample-link { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600; color: #9A7A14; }
+.vs-guarantee { background: rgba(201, 162, 39, .12); border: 1px solid rgba(201, 162, 39, .55); border-radius: 14px; padding: 14px 16px; color: var(--cream); font-size: 14.5px; line-height: 1.5; }
+.vs-guarantee strong { display: block; color: var(--gold-soft); font-family: "Montserrat", sans-serif; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+.vs-text-link { text-align: center; font-size: 14px; color: var(--gold-soft); }
+.vs-faq-section { padding: 70px 0; }
+.vs-faq { display: grid; gap: 12px; max-width: 860px; }
+.vs-faq details { border: 1px solid rgba(201, 162, 39, .35); border-radius: 14px; padding: 4px 18px; background: rgba(36, 54, 92, .55); }
+.vs-faq summary { cursor: pointer; padding: 14px 0; font-weight: 600; font-size: 16.5px; color: var(--cream); list-style: none; position: relative; padding-right: 28px; }
+.vs-faq summary::-webkit-details-marker { display: none; }
+.vs-faq summary::after { content: "+"; position: absolute; right: 0; top: 11px; font-size: 22px; color: var(--gold); }
+.vs-faq details[open] summary::after { content: "\2212"; }
+.vs-faq details p { margin: 0 0 16px; color: rgba(255, 248, 231, .8); font-size: 15.5px; }
+.vs-faq a, .vs-faq-more a { color: var(--gold-soft); }
+.vs-faq-section h2 { color: var(--cream); }
+.vs-faq-more { margin-top: 18px; color: rgba(255, 248, 231, .75); font-size: 15px; }
+#score-faq .section-head .eyebrow { color: var(--gold); }
