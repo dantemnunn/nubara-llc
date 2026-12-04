@@ -25,6 +25,7 @@ Built-in: firstname, lastname, email, phone, company, website, message, jobtitle
 | NUBARA – Visibara Quiz Request (website) | bd1d5502-24a1-41c9-8a3d-bc6a8e1bed82 | NUBARA – Confirmation (auto) – Visibara Quiz Request | OFF (until controlled test) |
 
 | TEST – Free Visibility Check (internal only) | 8394039e-613e-4e82-bfc2-54285051f1ab | NUBARA – Confirmation – Free Visibility Check | OFF |
+| TEST – Sales Inquiry (internal only) | a76b1139-86ff-4469-aecc-ecf6ee051067 | NUBARA – Confirmation (auto) – Sales Inquiry | OFF |
 
 Form settings: create contact for unknown emails ON, pre-populate OFF, lifecycle Lead, inquiry_type hidden (default free_visibility_check).
 
