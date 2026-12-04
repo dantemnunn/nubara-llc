@@ -29,8 +29,8 @@ ALERT_MODE = "email"           # "email" (Cloudflare) or "hubspot" (fallback, no
 ALERT_FROM = "orders@nubaragroup.com"
 ALERT_TO = "nubaraalerts@gmail.com"      # clients@ inbox (verified destination)
 ALERT_TO_CEO = "nubarallc@gmail.com"     # info@ inbox (verified destination)
-HS_CONFIRM_FORM_ID = "REPLACE"
-HS_INTAKE_FORM_ID = "REPLACE"
+HS_CONFIRM_FORM_ID = "b6b018f2-eb49-4db2-8fd3-625533b6a9a9"   # NUBARA - Order Confirmation (follow-up email workflow)
+HS_INTAKE_FORM_ID = ""      # intake form not built yet; empty = skip
 HS_ALERT_FORM_ID = ""
 ALERT_CONTACT_EMAIL = ""
 RECON_START = "2026-12-01"
