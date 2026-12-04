@@ -1,7 +1,10 @@
-/* NUBARA Group shared form handler (Phase 1).
+/* NUBARA Group shared form handler (Phase 1 + Phase 2).
    Inline validation, email typo hints, double-submit protection,
    service-specific email subjects and a branded confirmation card.
-   Usage: NubaraForm(formElement, {service, subject(data), success(data)}) */
+   Phase 2: each request goes to HubSpot (the CRM) first, then to Web3Forms
+   as a backup email that says whether HubSpot received it.
+   Usage: NubaraForm(formElement, {service, subject(data), success(data),
+                     hubspot: {formId, testFormId, fields(data)}}) */
 (function () {
   "use strict";
   var NAVY = "#1B2A4A", GOLD = "#C9A227";
@@ -53,6 +56,32 @@
   }
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
+  // ---- Phase 2: HubSpot + attribution ----
+  var HS_PORTAL = "247321961";
+  var HS_HOSTS = ["https://api-na2.hsforms.com", "https://api.hsforms.com"];
+  // Live only on the real domain. Preview copies never write to the live HubSpot forms.
+  var LIVE = /(^|\.)nubaragroup\.com$/i.test(location.hostname);
+  var ATTR_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "ref"];
+
+  function attribution() { return (window.NubaraConsent && NubaraConsent.attribution()) || {}; }
+  function cookie(n) { var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; }
+
+  function sendHubSpot(hs, raw) {
+    var formId = LIVE ? hs.formId : hs.testFormId;
+    if (!formId) return Promise.resolve("skipped (preview copy)");
+    var map = hs.fields(raw), list = [];
+    Object.keys(map).forEach(function (k) { var v = map[k]; if (v !== undefined && v !== null && String(v).trim() !== "") list.push({ objectTypeId: "0-1", name: k, value: String(v).trim() }); });
+    var ctx = { pageUri: location.href.split("#")[0], pageName: document.title };
+    var hutk = cookie("hubspotutk"); if (hutk) ctx.hutk = hutk;   // only exists after cookie consent
+    var body = JSON.stringify({ fields: list, context: ctx });
+    function tryHost(i) {
+      return fetch(HS_HOSTS[i] + "/submissions/v3/integration/submit/" + HS_PORTAL + "/" + formId, { method: "POST", headers: { "Content-Type": "application/json" }, body: body })
+        .then(function (r) { if (r.ok) return "saved"; return r.text().then(function (t) { throw new Error("HTTP " + r.status + " " + t.slice(0, 160)); }); },
+              function (err) { if (i + 1 < HS_HOSTS.length) return tryHost(i + 1); throw err; });
+    }
+    return tryHost(0);
+  }
+
   window.NubaraForm = function (f, o) {
     if (!f) return;
     var btn = f.querySelector("button[type=submit]"), label = btn.textContent, sending = false;
@@ -95,8 +124,18 @@
       data.subject = o.subject(raw);
       sending = true; btn.disabled = true; btn.textContent = "Sending...";
       if (status) { status.textContent = ""; status.className = "form-status"; }
-      fetch(f.action, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
-        .then(function (r) { return r.json().then(function (j) { return r.ok && j.success !== false; }); })
+      if (!LIVE) data.subject = "[INTERNAL TEST] " + data.subject;
+      var attr = attribution();
+      ATTR_KEYS.forEach(function (k) { if (attr[k]) data[k] = attr[k]; });
+      if (attr.landing_page) data.landing_page = attr.landing_page;
+      var hs = o.hubspot ? sendHubSpot(o.hubspot, raw).then(function (st) { return { ok: st === "saved", note: st }; }, function (err) { return { ok: false, note: "FAILED: " + err.message }; })
+                         : Promise.resolve({ ok: false, note: "not connected" });
+      hs.then(function (h) {
+        data.hubspot_status = h.ok ? "Saved to HubSpot" : "NOT saved to HubSpot (" + h.note + "). Please add this lead to HubSpot by hand.";
+        return fetch(f.action, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
+          .then(function (r) { return r.json().then(function (j) { return r.ok && j.success !== false; }); }, function () { return false; })
+          .then(function (mailed) { return h.ok || mailed; });
+      })
         .then(function (ok) {
           if (!ok) throw new Error("not sent");
           try { sessionStorage.setItem(key, String(Date.now())); } catch (x) {}
@@ -108,4 +147,8 @@
         .finally(function () { sending = false; btn.disabled = false; btn.textContent = label; });
     });
   };
+  // Small helpers the pages use to build HubSpot field values.
+  NubaraForm.first = function (n) { return String(n || "").trim().split(/\s+/)[0] || ""; };
+  NubaraForm.last = function (n) { return String(n || "").trim().split(/\s+/).slice(1).join(" "); };
+  NubaraForm.pick = function (map, v) { v = String(v || ""); for (var k in map) { if (v.indexOf(k) === 0) return map[k]; } return ""; };
 })();

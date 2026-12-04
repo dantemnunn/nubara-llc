@@ -396,12 +396,19 @@
     a.addEventListener('click', function () { document.querySelector('.nav-links').classList.remove('open'); });
   });
 </script>
+<script src="assets/nubara-consent.js"></script>
 <script src="assets/nubara-forms.js"></script>
 <script>
 (function(){
   function first(n){ return String(n||'').trim().split(/\s+/)[0] || 'there'; }
   NubaraForm(document.getElementById('check-form'), {
     service: 'Free Visibility Check',
+    hubspot: { formId: 'b59f9b50-c8b3-44cd-a084-536caee72258', fields: function(d){ return {
+      firstname: NubaraForm.first(d.name), lastname: NubaraForm.last(d.name), email: d.email, phone: d.phone,
+      company: d.business_name, website: d.website_or_listing, city_and_state: d.city_state, message: d.message,
+      how_did_you_hear_about_us: NubaraForm.pick({Email:'email',Facebook:'facebook',Google:'google',Referral:'referral',Other:'other'}, d.heard_about_us),
+      preferred_contact_method: NubaraForm.pick({Call:'call',Text:'text',Email:'email'}, d.best_contact),
+      inquiry_type: 'free_visibility_check' }; } },
     subject: function(d){ return 'Free Visibility Check: ' + (d.business_name||'New request') + (d.city_state ? ' (' + d.city_state + ')' : ''); },
     success: function(d){ return { title: 'Request received!', body: 'Thanks, ' + first(d.name) + '. Our team will review ' + (d.business_name||'your business') + ' and reach out within 1 business day with your Free Visibility Check.', nextHref: 'quiz/', nextText: 'While you wait: take the Visibara Quiz' }; }
   });
@@ -409,6 +416,11 @@
   document.querySelectorAll('.js-sales').forEach(function(a){ a.addEventListener('click',function(){ if(sel){ sel.value=a.getAttribute('data-pkg'); sel.dispatchEvent(new Event('change')); } }); });
   NubaraForm(document.getElementById('sales-form'), {
     service: 'Sales Inquiry',
+    hubspot: { formId: '910b4dbd-b72c-4ad3-9bfe-ed39187cd10f', fields: function(d){ return {
+      firstname: NubaraForm.first(d.name), lastname: NubaraForm.last(d.name), email: d.email, phone: d.phone,
+      company: d.business_name, website: d.website, message: d.message,
+      package_interested_in: NubaraForm.pick({'Starter':'starter','Growth':'growth','Complete Growth':'complete_growth','Social Media':'social_media-content','Not sure':'not_sure'}, d.package),
+      inquiry_type: 'sales_inquiry' }; } },
     subject: function(d){ return 'Sales Inquiry: ' + (d.package||'Package not chosen') + ': ' + (d.business_name||''); },
     success: function(d){ return { title: 'Inquiry received!', body: 'Thanks, ' + first(d.name) + '. We received your inquiry about ' + (d.package||'our packages') + '. Our team will reach out within 1 business day to walk through your goals and answer your questions.' }; }
   });
