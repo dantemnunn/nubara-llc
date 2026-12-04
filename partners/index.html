@@ -161,7 +161,7 @@ var PP = {
   });
   NubaraForm(document.getElementById('partner-form'), {
     service: 'Partner Program Application',
-    hubspot: { formId: 'edc19218-4bed-459e-a4ac-62d46c844b76', fields: function(d){ return {
+    hubspot: { formId: 'edc19218-4bed-459e-a4ac-62d46c844b76', testFormId: '690b547b-3dbf-408b-b5c9-abca2bd57200', fields: function(d){ return {
       firstname: NubaraForm.first(d.name), lastname: NubaraForm.last(d.name), email: d.email, phone: d.phone,
       jobtitle: d.business_or_role, city_and_state: d.city_state, message: d.message,
       partner_network: NubaraForm.pick({'I work with':'works_with_businesses',"I'm a business":'business_owner',"I'm a past":'past_client','Community':'community_group','Other':'other'}, d.network),
