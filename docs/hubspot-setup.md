@@ -12,6 +12,7 @@ Portal ID: 247321961 (region na2)
 | Package Interested in | package_interested_in | dropdown | starter, growth, complete_growth, social_media-content (hyphen, as saved), not_sure |
 | Partner network | partner_network | dropdown | works_with_businesses, business_owner, past_client, community_group, other |
 | Agreed to partner program rules | agreed_to_partner_program_rules | single checkbox | true, false |
+| Visibara Quiz result | visibara_quiz_result | dropdown | google_business_profile, website, directory_listings, ai_search_visibility, social_media_presence, good_shape |
 
 Built-in: firstname, lastname, email, phone, company, website, message, jobtitle (partner 'Business or role').
 
