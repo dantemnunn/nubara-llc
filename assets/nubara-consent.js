@@ -44,6 +44,15 @@
     document.body.appendChild(s);
   }
 
+  // Remove HubSpot's tracking cookies if they were set earlier.
+  function clearTrackingCookies() {
+    var names = ["hubspotutk", "__hstc", "__hssc", "__hssrc", "messagesUtk"];
+    var host = location.hostname, doms = ["", host, "." + host, "." + host.replace(/^www\./, "")];
+    names.forEach(function (n) { doms.forEach(function (d) {
+      document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + (d ? "; domain=" + d : "");
+    }); });
+  }
+
   // 2. The cookie choice bar.
   var css =
     ".nc-bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:720px;margin:0 auto;background:#1B2A4A;color:#FFF8E7;border:2px solid #C9A227;border-radius:16px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-family:Inter,system-ui,sans-serif;font-size:14.5px;line-height:1.5;display:flex;gap:14px;align-items:center;flex-wrap:wrap}" +
@@ -70,6 +79,7 @@
       var had = choice() === "accepted";
       set("localStorage", CHOICE, "declined|" + new Date().toISOString());
       del("localStorage", ATTR); bar.remove();
+      clearTrackingCookies();
       if (had) { var _hsp = window._hsp = window._hsp || []; _hsp.push(["revokeCookieConsent"]); setTimeout(function () { location.reload(); }, 300); }
     };
   }
@@ -80,6 +90,9 @@
     open: showBar   // used by "Cookie settings" on the Privacy Policy page
   };
 
-  function start() { if (choice() === "accepted") loadTracking(); else if (!choice()) showBar(); }
+  function start() {
+    if (choice() === "accepted") loadTracking();
+    else { clearTrackingCookies(); if (!choice()) showBar(); }
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

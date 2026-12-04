@@ -69,7 +69,11 @@
   function sendHubSpot(hs, raw) {
     var formId = LIVE ? hs.formId : hs.testFormId;
     if (!formId) return Promise.resolve("skipped (preview copy)");
-    var map = hs.fields(raw), list = [];
+    var map = hs.fields(raw), list = [], a = attribution();
+    // Visit source and test flag go to HubSpot too (hidden fields on every form).
+    map.campaign_source = a.utm_source; map.campaign_medium = a.utm_medium; map.campaign_name = a.utm_campaign;
+    map.partner_referral_code = a.ref;
+    if (!LIVE) map.internal_test_record = "true";
     Object.keys(map).forEach(function (k) { var v = map[k]; if (v !== undefined && v !== null && String(v).trim() !== "") list.push({ objectTypeId: "0-1", name: k, value: String(v).trim() }); });
     var ctx = { pageUri: location.href.split("#")[0], pageName: document.title };
     var hutk = cookie("hubspotutk"); if (hutk) ctx.hutk = hutk;   // only exists after cookie consent
