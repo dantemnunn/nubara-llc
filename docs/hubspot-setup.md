@@ -17,6 +17,7 @@ Built-in: firstname, lastname, email, phone, company, website, message.
 | Form | Form ID | Follow-up email | Workflow |
 |---|---|---|---|
 | NUBARA – Free Visibility Check (website) | b59f9b50-c8b3-44cd-a084-536caee72258 | NUBARA – Confirmation – Free Visibility Check | OFF (until controlled test) |
+| NUBARA – Sales Inquiry (website) | 910b4dbd-b72c-4ad3-9bfe-ed39187cd10f | NUBARA – Confirmation (auto) – Sales Inquiry | OFF (until controlled test) |
 
 Form settings: create contact for unknown emails ON, pre-populate OFF, lifecycle Lead, inquiry_type hidden (default free_visibility_check).
 
