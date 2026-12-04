@@ -31,5 +31,10 @@ Form settings: create contact for unknown emails ON, pre-populate OFF, lifecycle
 - Sales Inquiry: 440629234382
 - Partner Application: 440618856178
 - Visibara Quiz Request: 440629234386
+| Campaign source | campaign_source | single-line text | utm_source as received |
+| Campaign medium | campaign_medium | single-line text | utm_medium as received |
+| Campaign name | campaign_name | single-line text | utm_campaign as received |
+| Partner referral code | partner_referral_code | single-line text | ?ref= as received, never auto-approved |
+| Internal test record | internal_test_record | single-line text | "Yes" on preview/test submissions only |
 
 Quiz form hidden fields: inquiry_type=visibara_quiz_request, how_did_you_hear_about_us=visibara_quiz, visibara_quiz_result (set by site, no default).
