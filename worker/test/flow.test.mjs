@@ -182,4 +182,29 @@ await worker.scheduled({}, env, ctx); await settle();
 await worker.scheduled({}, env, ctx); await settle();
 assert.ok(order("cs_test_eeeeeeeeeeee")); assert.equal(order("cs_test_eeeeeeeeeeee").sync_status, "synced");
 console.log("ok reconciliation recovered a missed order and synced it");
+
+// 12. HubSpot keeps failing: after 3 tries the order is marked failed, one alert is queued, and it still syncs once HubSpot is back
+hsDown = true;
+sessions.cs_test_ffffffffffff = { ...sessions.cs_test_aaaaaaaaaaaa, id: "cs_test_ffffffffffff", payment_intent: "pi_6", client_reference_id: null, customer_details: { email: "down@example.com", name: "Down Buyer" } };
+await send(ev("checkout.session.completed", sessions.cs_test_ffffffffffff));
+await worker.scheduled({}, env, ctx); await settle();
+await worker.scheduled({}, env, ctx); await settle();
+o = order("cs_test_ffffffffffff");
+assert.equal(o.sync_status, "failed"); assert.ok(o.sync_attempts >= 3);
+const syncAlerts = env.DB.raw.prepare("SELECT * FROM outbox WHERE order_id = ? AND kind LIKE 'alert_sync_failed%'").all(o.id);
+assert.equal(syncAlerts.filter((r) => r.kind === "alert_sync_failed").length, 1);
+assert.equal(syncAlerts.filter((r) => r.kind === "alert_sync_failed:ceo").length, 1);
+hsDown = false;
+await env.DB.prepare("UPDATE orders SET dirty = 1 WHERE id = ?").bind(o.id).run();
+await worker.scheduled({}, env, ctx); await settle();
+assert.equal(order("cs_test_ffffffffffff").sync_status, "synced");
+console.log("ok HubSpot failing 3x: marked failed, one team + one CEO alert, synced after recovery");
+
+// 13. HubSpot free plan: deals only use the 10 approved custom fields (+ standard fields)
+const allowed = new Set(["order_source","stripe_checkout_session_id","payment_status","purchased_at","delivery_due","refund_deadline",
+  "fulfillment_status","partner_code","commission_status","internal_test_record",
+  "amount","closedate","description","dealname","pipeline","dealstage","hubspot_owner_id"]);
+for (const d of Object.values(deals)) for (const k of Object.keys(d.properties)) assert.ok(allowed.has(k), "unexpected deal field " + k);
+assert.match(deals[order("cs_test_aaaaaaaaaaaa").hs_deal_id].properties.description, /Commission: \$/);
+console.log("ok deals use only the 10 approved custom fields; details in description");
 console.log("\nALL FLOW TESTS PASSED");
