@@ -22,6 +22,7 @@ Built-in: firstname, lastname, email, phone, company, website, message, jobtitle
 | NUBARA – Free Visibility Check (website) | b59f9b50-c8b3-44cd-a084-536caee72258 | NUBARA – Confirmation – Free Visibility Check | OFF (until controlled test) |
 | NUBARA – Sales Inquiry (website) | 910b4dbd-b72c-4ad3-9bfe-ed39187cd10f | NUBARA – Confirmation (auto) – Sales Inquiry | OFF (until controlled test) |
 | NUBARA – Partner Application (website) | edc19218-4bed-459e-a4ac-62d46c844b76 | NUBARA – Confirmation (auto) – Partner Application | OFF (until controlled test) |
+| NUBARA – Visibara Quiz Request (website) | bd1d5502-24a1-41c9-8a3d-bc6a8e1bed82 | NUBARA – Confirmation (auto) – Visibara Quiz Request | OFF (until controlled test) |
 
 Form settings: create contact for unknown emails ON, pre-populate OFF, lifecycle Lead, inquiry_type hidden (default free_visibility_check).
 
@@ -30,3 +31,5 @@ Form settings: create contact for unknown emails ON, pre-populate OFF, lifecycle
 - Sales Inquiry: 440629234382
 - Partner Application: 440618856178
 - Visibara Quiz Request: 440629234386
+
+Quiz form hidden fields: inquiry_type=visibara_quiz_request, how_did_you_hear_about_us=visibara_quiz, visibara_quiz_result (set by site, no default).
