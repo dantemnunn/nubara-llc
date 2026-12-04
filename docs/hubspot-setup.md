@@ -9,6 +9,7 @@ Portal ID: 247321961 (region na2)
 | How did you hear about us | how_did_you_hear_about_us | dropdown | email, facebook, google, referral, visibara_quiz, other |
 | Preferred Contact Method | preferred_contact_method | dropdown | call, text, email |
 | City and state | city_and_state | single-line text | — |
+| Package Interested in | package_interested_in | dropdown | starter, growth, complete_growth, social_media-content (hyphen, as saved), not_sure |
 
 Built-in: firstname, lastname, email, phone, company, website, message.
 
