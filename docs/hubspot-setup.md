@@ -10,8 +10,10 @@ Portal ID: 247321961 (region na2)
 | Preferred Contact Method | preferred_contact_method | dropdown | call, text, email |
 | City and state | city_and_state | single-line text | — |
 | Package Interested in | package_interested_in | dropdown | starter, growth, complete_growth, social_media-content (hyphen, as saved), not_sure |
+| Partner network | partner_network | dropdown | works_with_businesses, business_owner, past_client, community_group, other |
+| Agreed to partner program rules | agreed_to_partner_program_rules | single checkbox | true, false |
 
-Built-in: firstname, lastname, email, phone, company, website, message.
+Built-in: firstname, lastname, email, phone, company, website, message, jobtitle (partner 'Business or role').
 
 ## Forms
 | Form | Form ID | Follow-up email | Workflow |
