@@ -1,6 +1,7 @@
 # Visibara Score – Post-Delivery Follow-Up Emails (DRAFT for review)
 
-Status: draft for CEO review. Not connected to HubSpot yet. Nothing is sent until approved.
+Status: draft for CEO review. Not connected to anything yet. Nothing is sent until approved.
+Sender: Ruth, from clients@nubaragroup.com. Uses the same 4 report sections as TECH-004 (Google Business Profile 30, Website 25, Social pages 15, AI search answers 30).
 
 ## How it works
 
@@ -17,7 +18,8 @@ That's why the sequence ends before day 14.
 | Google Business Profile & reviews | Google Listing Fix | $199 one-time |
 | Website | One-Page Website | $399 one-time |
 | Social pages | Social Media Content | $397/mo |
-| Two or more areas low, or AI search lowest | Starter monthly plan | From $597/mo + $199 setup |
+| AI search answers (includes directory listings) | Starter monthly plan (Google profile, local SEO, steady posting) | From $597/mo + $199 setup |
+| Two or more areas under 50% | Starter monthly plan | From $597/mo + $199 setup |
 | Most areas low and they want it all handled | Growth monthly plan | From $797/mo + $499 setup |
 
 Merge fields used: `{first name}`, `{business name}`, `{score}`, `{lowest area}`, `{top fix}`, `{recommended service}`, `{credit deadline}` (delivery date + 14 days).
@@ -92,5 +94,5 @@ No pressure either way. Your report is yours to keep and use.
 
 ## Open items before turning it on
 1. Approve the wording above.
-2. Decide who fills in `{score}`, `{lowest area}` and the fixes when the report is delivered. Options: the team enters them in HubSpot on delivery, or the report template (TECH-004) records them automatically.
-3. Building this as an automated sequence on HubSpot's free plan is limited. Simple form-triggered emails work, but timed multi-step sequences need a paid HubSpot tier or sending from the Worker. We'll pick the method once the wording is approved.
+2. Ruth copies `{score}`, `{lowest area}` and the fixes from the finished TECH-004 report. They're already listed in the report delivery email.
+3. Keep it simple: Ruth sends these by hand from clients@ on day 1, 5 and 11 after delivery, using these as copy-paste templates. No new software. Automation can come later if volume requires it.
