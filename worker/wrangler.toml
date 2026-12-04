@@ -1,0 +1,36 @@
+# NUBARA payments Worker - TEST MODE configuration.
+# Secrets are never stored here. Set them with: wrangler secret put <NAME>
+#   STRIPE_KEY             Stripe RESTRICTED key (test mode, read-only: Checkout Sessions, Charges, Refunds, Disputes)
+#   STRIPE_WEBHOOK_SECRET  signing secret of the test webhook endpoint (whsec_...)
+#   HUBSPOT_TOKEN          HubSpot private app token (contacts + deals read/write, forms)
+#   ADMIN_TOKEN            random string for the manual backfill endpoint
+name = "nubara-payments-test"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[triggers]
+crons = ["0 * * * *"]          # hourly: retries, reconciliation, reminders, 8 AM ET due-today list
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nubara-orders-test"
+database_id = "REPLACE_WITH_D1_ID"
+
+[[send_email]]
+name = "ALERTS"                # Cloudflare Email Routing: verified destination addresses only
+
+[vars]
+MODE = "test"
+SITE_URL = "https://nubara-llc.pages.dev"
+ALLOWED_ORIGINS = "https://nubara-llc.pages.dev"
+VISIBARA_PAYMENT_LINK = "REPLACE_WITH_TEST_PAYMENT_LINK_ID"   # plink_...
+APPROVED_PARTNER_CODES = "TEST-REF-01"                      # test code only; real codes added when approved
+ALERT_MODE = "email"           # "email" (Cloudflare) or "hubspot" (fallback, no DNS change)
+ALERT_FROM = "orders@nubaragroup.com"
+ALERT_TO = "nubaraalerts@gmail.com"      # clients@ inbox (verified destination)
+ALERT_TO_CEO = "nubarallc@gmail.com"     # info@ inbox (verified destination)
+HS_CONFIRM_FORM_ID = "REPLACE"
+HS_INTAKE_FORM_ID = "REPLACE"
+HS_ALERT_FORM_ID = ""
+ALERT_CONTACT_EMAIL = ""
+RECON_START = "2026-12-01"

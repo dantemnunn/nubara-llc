@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Thank you | NUBARA Group</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#1B2A4A;--navy-deep:#121D35;--gold:#C9A227;--gold-soft:#E2C76A;--cream:#FFF8E7;--muted:#5B6680;--line:rgba(27,42,74,.14);--err:#B3261E}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--cream);color:var(--navy);font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;font-size:17px;min-height:100vh;display:flex;flex-direction:column}
+  h1,h2{font-family:Montserrat,Inter,Arial,sans-serif;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+  p{margin:0 0 12px}
+  .site-header{background:var(--navy-deep);border-bottom:3px solid var(--gold)}
+  .nav{max-width:1160px;margin:0 auto;padding:0 18px;height:76px;display:flex;align-items:center}
+  .brand{display:flex;flex-direction:column;text-decoration:none}
+  .brand img{height:42px;width:auto;display:block}
+  .brand-tag{font-family:Montserrat,sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--gold-soft);margin-top:2px}
+  main{flex:1;max-width:680px;width:100%;margin:0 auto;padding:40px 18px 64px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 24px;box-shadow:0 8px 28px rgba(18,29,53,.06)}
+  .status{background:var(--navy);color:var(--cream);border:2px solid var(--gold);border-radius:18px;padding:28px 24px;text-align:center;margin-bottom:24px}
+  .status h1{color:#fff;font-size:26px}
+  .mark{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:30px;font-weight:800}
+  .due{display:inline-block;margin-top:6px;background:rgba(201,162,39,.16);border:1px solid var(--gold);border-radius:999px;padding:8px 16px;font-weight:600;color:var(--gold-soft)}
+  .policy{font-size:14px;color:rgba(255,248,231,.8);margin-top:14px}
+  label{display:block;font-weight:600;font-size:15px;margin:0 0 14px}
+  label span.opt{font-weight:400;color:var(--muted)}
+  input,select,textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--navy)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.2)}
+  .btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;border:0;border-radius:999px;padding:14px 22px;font-size:16px;cursor:pointer;width:100%}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  .msg{margin-top:12px;font-size:15px}
+  .msg.err{color:var(--err);font-weight:600}
+  .muted{color:var(--muted);font-size:15px}
+  [hidden]{display:none!important}
+  footer{background:var(--navy-deep);color:rgba(255,248,231,.75);text-align:center;font-size:13.5px;padding:20px 18px}
+  footer a{color:var(--gold-soft)}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="nav"><a class="brand" href="../" aria-label="NUBARA home"><img src="../assets/logo-light.png" alt="NUBARA"><span class="brand-tag">BRAND TODAY. GROW TOMORROW.</span></a></div></header>
+<main>
+  <!-- Checking -->
+  <section id="checking" class="status" role="status" aria-live="polite">
+    <h1>Confirming your payment…</h1>
+    <p>This takes a few seconds.</p>
+  </section>
+
+  <!-- Paid -->
+  <section id="paid" class="status" hidden role="status">
+    <div class="mark" aria-hidden="true">&#10003;</div>
+    <h1>Payment received. Your Visibara Score has started.</h1>
+    <p>Your Stripe receipt and a confirmation email are on their way.</p>
+    <div class="due">Delivery due: <span id="due"></span></div>
+    <p class="policy">If your Visibara Score isn't delivered within 2 business days, you get a full refund. Business days are Monday through Friday, excluding company holidays.</p>
+  </section>
+
+  <!-- Pending (delayed payment methods) -->
+  <section id="pending" class="status" hidden role="status">
+    <h1>Your payment is processing</h1>
+    <p>Some payment methods take a little longer. We'll email you as soon as it's confirmed, and your delivery time starts then.</p>
+  </section>
+
+  <!-- Not confirmed (fake, expired or mistyped link) -->
+  <section id="unknown" class="status" hidden role="status">
+    <h1>We couldn't confirm a payment from this link</h1>
+    <p>If you just paid, check your email for your Stripe receipt. Questions? Call or text <a href="tel:+14707980045" style="color:var(--gold-soft)">470-798-0045</a> or email <a href="mailto:clients@nubaragroup.com" style="color:var(--gold-soft)">clients@nubaragroup.com</a>.</p>
+  </section>
+
+  <!-- Intake (optional; payment confirmation never depends on it) -->
+  <section id="intake" class="card" hidden>
+    <h2>Help us start faster</h2>
+    <p class="muted">Optional. Tell us about the business you want scored. Your delivery time is the same either way.</p>
+    <form id="intake-form" novalidate>
+      <label>Business name<input name="business_name" required maxlength="150" autocomplete="organization"></label>
+      <label>Website or Google listing link <span class="opt">(optional)</span><input name="website" maxlength="300" placeholder="www.yourbusiness.com"></label>
+      <label>City and state<input name="city_state" required maxlength="100" placeholder="Atlanta, GA"></label>
+      <label>Best way to reach you
+        <select name="best_contact"><option>Email</option><option>Call</option><option>Text</option></select></label>
+      <label>Anything we should know? <span class="opt">(optional)</span><textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+      <button class="btn" type="submit">Send details</button>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <section id="intake-done" class="card" hidden role="status">
+    <h2>Thanks, we have your details.</h2>
+    <p class="muted">Our reply will come from clients@nubaragroup.com.</p>
+  </section>
+</main>
+<footer>&copy; 2026 NUBARA Group, operated by NUBARA LLC &middot; <a href="../privacy-policy.html">Privacy Policy</a></footer>
+<script>
+(function () {
+  "use strict";
+  // Payments Worker address: test Worker on the preview site, live Worker only on nubaragroup.com.
+  var LIVE = /(^|\.)nubaragroup\.com$/i.test(location.hostname);
+  var API = LIVE ? "https://nubara-payments.REPLACE.workers.dev" : "https://nubara-payments-test.REPLACE.workers.dev";
+  var id = new URLSearchParams(location.search).get("session_id") || "";
+  try { if (id) sessionStorage.setItem("nb_session", id); else id = sessionStorage.getItem("nb_session") || ""; } catch (e) {}
+  // Remove the session ID from the address bar and history once read.
+  try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  var show = function (s) { ["checking", "paid", "pending", "unknown"].forEach(function (k) { document.getElementById(k).hidden = k !== s; }); };
+  var tries = 0;
+  function check() {
+    if (!/^cs_(test|live)_[A-Za-z0-9]{10,200}$/.test(id)) return show("unknown");
+    fetch(API + "/api/session-status?session_id=" + encodeURIComponent(id), { credentials: "omit" })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j.status === "paid") {
+          document.getElementById("due").textContent = j.delivery_due;
+          show("paid");
+          document.getElementById(j.intake_received ? "intake-done" : "intake").hidden = false;
+        } else if (j.status === "pending") {
+          show("pending");
+        } else if (tries++ < 3) {
+          setTimeout(check, 2500); // the webhook may land a moment after the redirect
+        } else show("unknown");
+      })
+      .catch(function () { if (tries++ < 3) setTimeout(check, 2500); else show("unknown"); });
+  }
+  check();
+
+  var f = document.getElementById("intake-form"), msg = f.querySelector(".msg"), btn = f.querySelector("button");
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = Object.fromEntries(new FormData(f));
+    if (!d.business_name.trim() || !d.city_state.trim()) { msg.textContent = "Please add your business name and city."; msg.className = "msg err"; return; }
+    btn.disabled = true; btn.textContent = "Sending...";
+    d.session_id = id;
+    fetch(API + "/api/intake", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d), credentials: "omit" })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) throw new Error();
+        document.getElementById("intake").hidden = true;
+        document.getElementById("intake-done").hidden = false;
+      })
+      .catch(function () {
+        msg.innerHTML = 'Something went wrong. Please email your details to <a href="mailto:clients@nubaragroup.com">clients@nubaragroup.com</a>. Your order is not affected.';
+        msg.className = "msg err"; btn.disabled = false; btn.textContent = "Send details";
+      });
+  });
+})();
+</script>
+</body>
+</html>
