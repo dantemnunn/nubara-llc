@@ -31,3 +31,19 @@ assert.ok(isHoliday({y:2027,m:12,d:31}), "NY2028 observed");
 const two = businessMsBetween(fromET(2026,12,10,14,0), fromET(2026,12,11,12,0));
 assert.equal(two/3600000, 6); console.log("ok business hours Thu2pm->Fri noon = 6h");
 console.log(holidaysFor(2027).map(([n,c])=>n+" "+c.m+"/"+c.d).join("; "));
+
+// ---- Policy v2 (approved Dec 4, 2026): internal 1 business day, customer promise 3, refund 5 ----
+function check2(label, [y,m,d,h,mi], internal, promise, refund) {
+  const r = deadlines(fromET(y,m,d,h,mi), "v2");
+  assert.equal(f(r.internalDue), internal, label+" internal");
+  assert.equal(f(r.deliveryDue), promise, label+" promise");
+  assert.equal(f(r.refundDeadline), refund, label+" refund");
+  console.log("ok v2", label, "|", f(r.internalDue), "|", f(r.deliveryDue), "|", f(r.refundDeadline));
+}
+check2("Wed 10am", [2026,12,9,10,0], "Thursday, December 10 by 4:00 PM ET", "Monday, December 14 by 4:00 PM ET", "Wednesday, December 16 by 4:00 PM ET");
+check2("Fri 3pm after hours", [2026,12,11,15,0], "Tuesday, December 15 by 4:00 PM ET", "Thursday, December 17 by 4:00 PM ET", "Monday, December 21 by 4:00 PM ET");
+check2("Wed before Thanksgiving", [2026,11,25,10,0], "Monday, November 30 by 4:00 PM ET", "Wednesday, December 2 by 4:00 PM ET", "Friday, December 4 by 12:00 PM ET");
+check2("Christmas Eve 2pm", [2026,12,24,14,0], "Monday, December 28 by 4:00 PM ET", "Wednesday, December 30 by 4:00 PM ET", "Monday, January 4 by 4:00 PM ET");
+// v1 still returns the original terms (internal = promise)
+const v1 = deadlines(fromET(2026,12,9,10,0), "v1");
+assert.equal(v1.internalDue, v1.deliveryDue); console.log("ok v1 unchanged: internal target = promise");

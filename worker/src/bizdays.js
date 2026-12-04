@@ -84,9 +84,19 @@ const openOf = (c) => fromET(c.y, c.m, c.d, OPEN_H, 0);
 
 // ---------- the approved deadline rules ----------
 // Processing starts at purchase time if inside business hours, else 8 AM next business day.
-// Delivery due: close of business on the next business day after processing starts.
-// Refund deadline: close of business on the second business day after processing starts.
-export function deadlines(purchasedMs) {
+// Policy "v1" (original terms, honored for purchases before the switch):
+//   internal target = customer promise = close of the 1st business day after processing starts;
+//   refund deadline = close of the 2nd business day.
+// Policy "v2" (approved Dec 4, 2026):
+//   internal target = close of the 1st business day; customer promise ("2-3 business days")
+//   = close of the 3rd business day; refund deadline = close of the 5th business day.
+export const POLICY = {
+  v1: { internal: 1, promise: 1, refund: 2 },
+  v2: { internal: 1, promise: 3, refund: 5 },
+};
+const addBusinessDays = (c, n) => { for (let i = 0; i < n; i++) c = nextBusinessDay(c); return c; };
+export function deadlines(purchasedMs, policy = "v1") {
+  const P = POLICY[policy] || POLICY.v1;
   const e = toET(purchasedMs);
   const day = civ(e.y, e.m, e.d);
   let startDay, startMs;
@@ -96,9 +106,12 @@ export function deadlines(purchasedMs) {
     startDay = isBusinessDay(day) && purchasedMs < openOf(day) ? day : nextBusinessDay(day);
     startMs = openOf(startDay);
   }
-  const dueDay = nextBusinessDay(startDay);
-  const refundDay = nextBusinessDay(dueDay);
-  return { processingStart: startMs, deliveryDue: closeOf(dueDay), refundDeadline: closeOf(refundDay) };
+  return {
+    processingStart: startMs,
+    internalDue: closeOf(addBusinessDays(startDay, P.internal)),
+    deliveryDue: closeOf(addBusinessDays(startDay, P.promise)),   // what the customer is promised
+    refundDeadline: closeOf(addBusinessDays(startDay, P.refund)),
+  };
 }
 
 // Business milliseconds remaining between now and a deadline (for "at risk" alerts).

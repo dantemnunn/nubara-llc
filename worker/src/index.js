@@ -7,6 +7,9 @@ import { sendAlert } from "./notify.js";
 import { HS, PIPELINE, STAGE_CLOSED_WON, CEO_OWNER_ID, DEAL_TO_CONTACT, PRODUCT, PAY, COMM, FUL, CEO_SET } from "./config.js";
 
 const now = () => Date.now();
+// Which delivery policy applies: purchases before POLICY_V2_FROM keep the original terms.
+const policyFor = (env, purchasedMs) => (env.POLICY_V2_FROM && purchasedMs >= Date.parse(env.POLICY_V2_FROM)) ? "v2" : "v1";
+const internalDue = (env, o) => deadlines(o.purchased_at, policyFor(env, o.purchased_at)).internalDue;
 const DAY = 864e5;
 const money = (c) => `$${(c / 100).toFixed(2)}`;
 const SESSION_RE = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
@@ -81,16 +84,16 @@ async function upsertFromSession(env, db, session, eventMs) {
     o.partner_code = code || null;
     o.partner_code_status = !code ? "none" : approvedCodes(env).has(code) ? "approved" : "unrecognized";
   }
-  if (session.payment_status === "paid" && !o.purchased_at) markPaid(o, session.amount_total, eventMs);
+  if (session.payment_status === "paid" && !o.purchased_at) markPaid(env, o, session.amount_total, eventMs);
   o.dirty = 1;
   return saveOrder(db, o);
 }
 
-function markPaid(o, amountTotal, paidMs) {
+function markPaid(env, o, amountTotal, paidMs) {
   o.amount_paid = amountTotal || 0;
   if (o.payment_status === PAY.pending || o.payment_status === PAY.failed) o.payment_status = PAY.paid;
   o.purchased_at = paidMs;
-  const d = deadlines(paidMs);
+  const d = deadlines(paidMs, policyFor(env, paidMs));
   o.processing_start = d.processingStart;
   o.delivery_due = d.deliveryDue;
   o.refund_deadline = d.refundDeadline;
@@ -102,7 +105,7 @@ function markPaid(o, amountTotal, paidMs) {
   }
 }
 
-async function queueNewOrderMessages(db, o) {
+async function queueNewOrderMessages(env, db, o) {
   if (!o.purchased_at) return;
   await enqueue(db, o.id, "confirmation", "hubspot_confirm", null, null);
   await enqueue(db, o.id, "alert_new", "email",
@@ -112,7 +115,8 @@ async function queueNewOrderMessages(db, o) {
       `Amount: ${money(o.amount_paid)}`,
       `Partner code: ${o.partner_code || "none"}${o.partner_code_status === "unrecognized" ? " (NOT on the approved list - no commission)" : ""}`,
       `Processing starts: ${formatET(o.processing_start)}`,
-      `Delivery due: ${formatET(o.delivery_due)}`,
+      `Internal target (deliver by): ${formatET(internalDue(env, o))}`,
+      `Customer was promised: ${formatET(o.delivery_due)}`,
       `Refund deadline: ${formatET(o.refund_deadline)}`,
       `Order: ${o.id}`,
     ].join("\n"));
@@ -135,7 +139,7 @@ export async function handleEvent(env, db, sx, evt) {
     case "checkout.session.async_payment_succeeded": {
       const fresh = obj.payment_status === "paid" ? obj : await sx.session(obj.id);
       const o = await upsertFromSession(env, db, fresh, evMs);
-      if (o) await queueNewOrderMessages(db, o);
+      if (o) await queueNewOrderMessages(env, db, o);
       return o?.id;
     }
     case "checkout.session.async_payment_failed": {
@@ -206,7 +210,8 @@ function dealProps(o, env) {
     `Commission: $${money2(o.commission_cents)}${o.commission_status ? " (" + o.commission_status + ")" : ""}`,
     o.commission_eligible_on ? `Commission eligible on: ${etDateKey(o.commission_eligible_on)}` : null,
     o.processing_start ? `Processing starts: ${formatET(o.processing_start)}` : null,
-    o.delivery_due ? `Delivery due: ${formatET(o.delivery_due)}` : null,
+    o.purchased_at ? `Internal target: ${formatET(internalDue(env, o))}` : null,
+    o.delivery_due ? `Customer promise: ${formatET(o.delivery_due)}` : null,
     o.refund_deadline ? `Refund deadline: ${formatET(o.refund_deadline)}` : null,
   ].filter(Boolean).join("\n");
   const p = {
@@ -353,7 +358,7 @@ async function reconcile(env, db, sx, budget) {
     const o = await getOrder(db, s.id);
     if (!o || (s.payment_status === "paid" && !o.purchased_at)) {
       const n = await upsertFromSession(env, db, s, s.created * 1000);
-      if (n) { await queueNewOrderMessages(db, n); await enqueue(db, "digest", `recon:${s.id}`, "email", "Reconciliation recovered an order", `Order ${s.id} (${n.email}) was missing from the ledger and has been recovered.`); }
+      if (n) { await queueNewOrderMessages(env, db, n); await enqueue(db, "digest", `recon:${s.id}`, "email", "Reconciliation recovered an order", `Order ${s.id} (${n.email}) was missing from the ledger and has been recovered.`); }
     }
   });
   await page("refunds", { "created[gte]": String(from - 3600) }, async (rf) => {
@@ -387,28 +392,33 @@ async function reminders(env, db) {
      AND COALESCE(fulfillment_status,'not_started') NOT IN ('delivered','closed')`).all()).results;
   for (const o of open) {
     const who = `${o.first_name || ""} ${o.last_name || ""} <${o.email}>`.trim();
+    const target = internalDue(env, o);     // team goal (1 business day)
+    const promise = o.delivery_due;          // what the customer was promised
     if (!o.intake_received_at && businessMsBetween(o.purchased_at, t) >= 3600e3)
       await enqueue(db, o.id, "reminder_intake", "email", `Follow up: no intake yet from ${o.email}`,
-        `Ruth: the customer paid but hasn't sent the intake form. Please contact them. The delivery deadline is NOT extended: ${formatET(o.delivery_due)}.\n${who}\nOrder: ${o.id}`);
-    const left = businessMsBetween(t, o.delivery_due);
-    if (t < o.delivery_due && left <= 2 * 3600e3)
-      await enqueue(db, o.id, "at_risk", "email", `At risk: ${o.email} due ${formatET(o.delivery_due)}`,
-        `Not marked Delivered, with ${Math.round(left / 6e4)} business minutes left.\n${who}\nOrder: ${o.id}`);
-    if (t >= o.delivery_due)
-      await enqueue(db, o.id, "overdue", "email", `OVERDUE: ${o.email} was due ${formatET(o.delivery_due)}`,
-        `Copy to Dante. Refund deadline: ${formatET(o.refund_deadline)}.\n${who}\nOrder: ${o.id}`);
+        `Ruth: the customer paid but hasn't sent the intake form. Please contact them. Deadlines are NOT extended. Internal target: ${formatET(target)}. Customer promise: ${formatET(promise)}.\n${who}\nOrder: ${o.id}`);
+    const left = businessMsBetween(t, target);
+    if (t < target && left <= 2 * 3600e3)
+      await enqueue(db, o.id, "at_risk", "email", `At risk: ${o.email} internal target ${formatET(target)}`,
+        `Not marked Delivered, with ${Math.round(left / 6e4)} business minutes left before our internal target.\nCustomer promise: ${formatET(promise)}.\n${who}\nOrder: ${o.id}`);
+    if (t >= target && target < promise && t < promise)
+      await enqueue(db, o.id, "behind_target", "email", `Behind internal target: ${o.email}`,
+        `Ruth: the internal 1-business-day target passed. The customer promise is still ${formatET(promise)}. Please deliver today.\n${who}\nOrder: ${o.id}`);
+    if (t >= promise)
+      await enqueue(db, o.id, "overdue", "email", `OVERDUE: ${o.email} customer promise was ${formatET(promise)}`,
+        `Copy to Dante. The customer promise has passed. Refund deadline: ${formatET(o.refund_deadline)}.\n${who}\nOrder: ${o.id}`);
     if (t >= o.refund_deadline && o.fulfillment_status !== FUL.refundOwed) {
       o.fulfillment_status = FUL.refundOwed; o.dirty = 1; await saveOrder(db, o);
       await enqueue(db, o.id, "refund_owed", "email", `REFUND OWED (policy): ${o.email}`,
         `Dante: the Visibara Score was not delivered by ${formatET(o.refund_deadline)}. Under the published policy a full refund of ${money(o.amount_paid - o.amount_refunded)} is now owed. Please issue it in Stripe.\n${who}\nOrder: ${o.id}`);
     }
   }
-  // Daily "due today" list at 8 AM ET on business days.
+  // Daily "due today" list at 8 AM ET on business days (by internal target).
   if (etHour(t) === 8 && isBusinessMoment(t)) {
     const today = etDateKey(t);
-    const due = open.filter((o) => etDateKey(o.delivery_due) === today);
+    const due = open.filter((o) => etDateKey(internalDue(env, o)) === today);
     if (due.length) await enqueue(db, "digest", `due_today:${today}`, "email", `Due today: ${due.length} Visibara Score order(s)`,
-      due.map((o) => `- ${o.first_name || ""} ${o.last_name || ""} <${o.email}>, due ${formatET(o.delivery_due)}`).join("\n"));
+      due.map((o) => `- ${o.first_name || ""} ${o.last_name || ""} <${o.email}>, internal target ${formatET(internalDue(env, o))} (customer promise ${formatET(o.delivery_due)})`).join("\n"));
   }
 }
 
@@ -487,7 +497,7 @@ async function sessionStatus(env, req) {
       if (s.payment_link !== env.VISIBARA_PAYMENT_LINK) return neutral;
       if (s.payment_status !== "paid") return json({ status: s.status === "complete" ? "pending" : "not_confirmed" }, 200, cors(env, req));
       o = await upsertFromSession(env, db, s, s.created * 1000);
-      if (o) await queueNewOrderMessages(db, o);
+      if (o) await queueNewOrderMessages(env, db, o);
     } catch { return neutral; }
   }
   if (!o || !o.purchased_at) return json({ status: o && o.payment_status === PAY.pending ? "pending" : "not_confirmed" }, 200, cors(env, req));
@@ -509,7 +519,7 @@ async function intakeSubmit(env, ctx, req) {
   o.intake_received_at = now(); await saveOrder(db, o);
   await enqueue(db, o.id, "alert_intake", "email", `Intake received: ${clip(b.business_name, 150)} (${o.email})`,
     [`Business: ${clip(b.business_name, 150)}`, `Website or listing: ${clip(b.website, 300)}`, `City and state: ${clip(b.city_state, 100)}`,
-     `Best contact: ${clip(b.best_contact, 20)}`, `Notes: ${clip(b.notes, 2000)}`, `Delivery due: ${formatET(o.delivery_due)}`, `Order: ${o.id}`].join("\n"));
+     `Best contact: ${clip(b.best_contact, 20)}`, `Notes: ${clip(b.notes, 2000)}`, `Internal target: ${formatET(internalDue(env, o))}`, `Customer promise: ${formatET(o.delivery_due)}`, `Order: ${o.id}`].join("\n"));
   if (env.HS_INTAKE_FORM_ID) await enqueue(db, o.id, "intake_form", "hubspot_intake", null, null);
   ctx.waitUntil(flushOutbox(env, db, hubspot(env, new Budget(10)), o.id).catch(() => {}));
   return json({ ok: true }, 200, cors(env, req));

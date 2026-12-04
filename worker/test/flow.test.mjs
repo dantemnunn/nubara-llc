@@ -207,4 +207,30 @@ const allowed = new Set(["order_source","stripe_checkout_session_id","payment_st
 for (const d of Object.values(deals)) for (const k of Object.keys(d.properties)) assert.ok(allowed.has(k), "unexpected deal field " + k);
 assert.match(deals[order("cs_test_aaaaaaaaaaaa").hs_deal_id].properties.description, /Commission: \$/);
 console.log("ok deals use only the 10 approved custom fields; details in description");
+
+// 14. Delivery policy v2 for new purchases; earlier purchases keep the original terms
+env.POLICY_V2_FROM = "2026-12-09T15:30:00Z";
+sessions.cs_test_gggggggggggg = { ...sessions.cs_test_aaaaaaaaaaaa, id: "cs_test_gggggggggggg", payment_intent: "pi_7", client_reference_id: null,
+  customer_details: { email: "newpolicy@example.com", name: "New Policy" }, created: Math.floor(Date.UTC(2026, 11, 9, 16, 0) / 1000) };
+const e7 = { ...ev("checkout.session.completed", sessions.cs_test_gggggggggggg), created: sessions.cs_test_gggggggggggg.created };
+await send(e7);
+const g = order("cs_test_gggggggggggg");
+const { formatET: fET } = await import("../src/bizdays.js");
+assert.equal(fET(g.delivery_due), "Monday, December 14 by 4:00 PM ET");
+assert.equal(fET(g.refund_deadline), "Wednesday, December 16 by 4:00 PM ET");
+assert.equal(hsForms.filter((f) => f.form === "confirmform" && f.fields.email === "newpolicy@example.com")[0].fields.latest_order_delivery_due, "Monday, December 14 by 4:00 PM ET");
+assert.equal(fET(order("cs_test_aaaaaaaaaaaa").delivery_due), "Thursday, December 10 by 4:00 PM ET");
+assert.match(deals[g.hs_deal_id].properties.description, /Internal target: Thursday, December 10 by 4:00 PM ET/);
+console.log("ok v2: promise Mon Dec 14, refund Wed Dec 16, internal target Thu Dec 10; earlier order keeps original terms");
+const realNow = Date.now;
+const at = (iso) => { Date.now = () => Date.parse(iso); };
+const kinds = () => env.DB.raw.prepare("SELECT kind FROM outbox WHERE order_id = ?").all(g.id).map((r) => r.kind);
+at("2026-12-11T15:00:00Z"); await worker.scheduled({}, env, ctx); await settle();          // Fri 10 AM: past internal target
+assert.ok(kinds().includes("behind_target")); assert.ok(!kinds().includes("overdue")); assert.ok(!kinds().includes("behind_target:ceo"));
+at("2026-12-15T15:00:00Z"); await worker.scheduled({}, env, ctx); await settle();          // Tue: past customer promise
+assert.ok(kinds().includes("overdue")); assert.ok(kinds().includes("overdue:ceo")); assert.ok(!kinds().includes("refund_owed"));
+at("2026-12-17T15:00:00Z"); await worker.scheduled({}, env, ctx); await settle();          // Thu: past refund deadline
+assert.ok(kinds().includes("refund_owed")); assert.equal(order(g.id).fulfillment_status, "refund_owed");
+Date.now = realNow;
+console.log("ok v2 reminders: behind target -> team only; promise missed -> team + CEO; refund owed after 5 business days");
 console.log("\nALL FLOW TESTS PASSED");

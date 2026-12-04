@@ -34,3 +34,6 @@ HS_INTAKE_FORM_ID = ""      # intake form not built yet; empty = skip
 HS_ALERT_FORM_ID = ""
 ALERT_CONTACT_EMAIL = ""
 RECON_START = "2026-12-01"
+# Delivery policy v2 (customer promise 3 business days, refund after 5) applies to purchases at/after this time.
+# Earlier purchases keep the original terms (1 / 2 business days). Live: set to the launch time.
+POLICY_V2_FROM = "2026-12-04T13:00:00Z"
