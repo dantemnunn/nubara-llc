@@ -9,3 +9,5 @@ confirmation email (HubSpot form follow-up) and team alerts (Cloudflare Email Ro
 - `test/` run `node test/bizdays.test.mjs` and `node --no-warnings test/flow.test.mjs`
 
 Test mode only until the CEO approves live switch-on. Secrets are set with `wrangler secret put`, never committed.
+
+Deployed by Cloudflare Workers Builds from branch phase3-payments (root /worker).
