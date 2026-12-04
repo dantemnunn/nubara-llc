@@ -62,6 +62,15 @@ async function setCommission(db, o, wanted, reason) {
   o.commission_cents = wanted === COMM.void ? 0 : commissionFor(o);
 }
 
+// Internal test orders: every sandbox order, plus live orders paid with an address on
+// INTERNAL_TEST_EMAILS (e.g. the CEO's $149 verification purchase). They are flagged as
+// internal tests in HubSpot (excluded from revenue/marketing reports) and never earn commission.
+function isInternalTest(env, o) {
+  if (!o.livemode) return true;
+  const list = String(env.INTERNAL_TEST_EMAILS || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+  return Boolean(o.email) && list.includes(String(o.email).toLowerCase());
+}
+
 // ======================= order creation from a session =======================
 async function upsertFromSession(env, db, session, eventMs) {
   if (session.payment_link !== env.VISIBARA_PAYMENT_LINK) return null; // not our product
@@ -83,6 +92,7 @@ async function upsertFromSession(env, db, session, eventMs) {
     const code = String(session.client_reference_id || "").trim().toUpperCase();
     o.partner_code = code || null;
     o.partner_code_status = !code ? "none" : approvedCodes(env).has(code) ? "approved" : "unrecognized";
+    if (o.livemode && isInternalTest(env, o) && code) o.partner_code_status = "internal_test"; // no commission on internal tests
   }
   if (session.payment_status === "paid" && !o.purchased_at) markPaid(env, o, session.amount_total, eventMs);
   o.dirty = 1;
@@ -109,7 +119,7 @@ async function queueNewOrderMessages(env, db, o) {
   if (!o.purchased_at) return;
   await enqueue(db, o.id, "confirmation", "hubspot_confirm", null, null);
   await enqueue(db, o.id, "alert_new", "email",
-    `New Visibara Score order: ${o.first_name || ""} ${o.last_name || ""} (${o.email})`.replace(/\s+/g, " "),
+    `${o.livemode && isInternalTest(env, o) ? "[INTERNAL TEST - do not fulfill] " : ""}New Visibara Score order: ${o.first_name || ""} ${o.last_name || ""} (${o.email})`.replace(/\s+/g, " "),
     [
       `Customer: ${o.first_name || ""} ${o.last_name || ""} <${o.email}>`,
       `Amount: ${money(o.amount_paid)}`,
@@ -220,7 +230,7 @@ function dealProps(o, env) {
     amount: money2(o.amount_paid),
     [HS.paymentStatus]: o.payment_status,
     [HS.partnerCode]: o.partner_code ? `${o.partner_code}${o.partner_code_status === "unrecognized" ? " (unrecognized)" : ""}` : "",
-    [HS.testRecord]: o.livemode ? "" : "Yes",
+    [HS.testRecord]: isInternalTest(env, o) ? "Yes" : "",
     [HS.details]: details,
   };
   if (o.purchased_at) Object.assign(p, {
@@ -241,7 +251,7 @@ export async function syncOrder(env, db, hs, o) {
       const c = await hs.findContact(o.email);
       o.hs_contact_id = c ? c.id : (await hs.createContact({
         email: o.email, firstname: o.first_name || "", lastname: o.last_name || "",
-        ...(o.livemode ? {} : { [HS.testRecord]: "Yes" }),
+        ...(isInternalTest(env, o) ? { [HS.testRecord]: "Yes" } : {}),
       })).id;
       await saveOrder(db, o);
     }
@@ -307,7 +317,7 @@ async function deliver(env, db, hs, row) {
       await hs.submitForm(env.HS_CONFIRM_FORM_ID, {
         email: o.email, firstname: o.first_name,
         [HS.latestDue]: formatET(o.delivery_due), [HS.latestOrderId]: o.id.slice(-10),
-        ...(o.livemode ? {} : { [HS.testRecord]: "Yes" }),
+        ...(isInternalTest(env, o) ? { [HS.testRecord]: "Yes" } : {}),
       }, `${env.SITE_URL}/thank-you/`);
     } else if (row.channel === "hubspot_intake") {
       const o = await getOrder(db, row.order_id);
@@ -316,7 +326,7 @@ async function deliver(env, db, hs, row) {
       await hs.submitForm(env.HS_INTAKE_FORM_ID, {
         email: o.email, company: i.business_name, website: i.website, city_and_state: i.city_state,
         message: [i.best_contact && `Best contact: ${i.best_contact}`, i.notes].filter(Boolean).join("\n"),
-        ...(o.livemode ? {} : { [HS.testRecord]: "Yes" }),
+        ...(isInternalTest(env, o) ? { [HS.testRecord]: "Yes" } : {}),
       }, `${env.SITE_URL}/thank-you/`);
     } else if (row.channel === "email_ceo") {
       if (env.ALERT_TO_CEO) await sendAlert(env, hs, { subject: row.subject, body: row.body, to: env.ALERT_TO_CEO });

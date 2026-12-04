@@ -1,0 +1,39 @@
+# NUBARA payments Worker - LIVE configuration (separate Worker, separate database from the test setup).
+# Deployed by Cloudflare Workers Builds with:  npx wrangler deploy -c wrangler.live.toml
+# Secrets are never stored here. Set them in Cloudflare (Settings > Variables and Secrets), as Secret:
+#   STRIPE_KEY             Stripe LIVE restricted key (read-only: Checkout Sessions, Charges, Refunds, Disputes)
+#   STRIPE_WEBHOOK_SECRET  signing secret of the LIVE webhook endpoint (whsec_...)
+#   HUBSPOT_TOKEN          same HubSpot private app token as the test Worker
+#   ADMIN_TOKEN            random string for the manual backfill endpoint
+name = "nubara-payments"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[triggers]
+crons = ["0 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nubara-orders"
+database_id = "925b832d-aa33-4f2b-85f2-4ff37a0d81be"
+
+[[send_email]]
+name = "ALERTS"
+
+[vars]
+MODE = "live"
+SITE_URL = "https://www.nubaragroup.com"
+ALLOWED_ORIGINS = "https://www.nubaragroup.com,https://nubaragroup.com"
+VISIBARA_PAYMENT_LINK = "plink_1Ud63DDntg8u1gzXJLa00y1B"   # live "Visibara Score" $149 link, confirmed via API
+APPROVED_PARTNER_CODES = ""      # CEO-approved codes only, comma-separated. Empty = no code earns commission.
+INTERNAL_TEST_EMAILS = "dante.marquis@icloud.com"   # live orders from these emails = internal test: flagged in HubSpot, no commission
+ALERT_MODE = "email"
+ALERT_FROM = "orders@nubaragroup.com"
+ALERT_TO = "nubaraalerts@gmail.com"
+ALERT_TO_CEO = "nubarallc@gmail.com"
+HS_CONFIRM_FORM_ID = "b6b018f2-eb49-4db2-8fd3-625533b6a9a9"
+HS_INTAKE_FORM_ID = ""
+HS_ALERT_FORM_ID = ""
+ALERT_CONTACT_EMAIL = ""
+RECON_START = "2026-12-04"
+POLICY_V2_FROM = "2026-12-04T13:00:00Z"   # all live orders use the approved policy (no live orders were paid before this)

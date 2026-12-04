@@ -233,4 +233,29 @@ at("2026-12-17T15:00:00Z"); await worker.scheduled({}, env, ctx); await settle()
 assert.ok(kinds().includes("refund_owed")); assert.equal(order(g.id).fulfillment_status, "refund_owed");
 Date.now = realNow;
 console.log("ok v2 reminders: behind target -> team only; promise missed -> team + CEO; refund owed after 5 business days");
+
+// ---- live mode: CEO verification purchase is an internal test with no commission; a real order is not ----
+{
+  const { handleEvent, syncOrder } = await import("../src/index.js");
+  const live = { ...env, MODE: "live", VISIBARA_PAYMENT_LINK: "plink_live_vis", APPROVED_PARTNER_CODES: "",
+                 INTERNAL_TEST_EMAILS: "ceo-verify@example.com" };
+  const mk = (id, email, ref) => ({ ...sessions.cs_test_aaaaaaaaaaaa, id, livemode: true, payment_link: "plink_live_vis",
+    payment_intent: "pi_" + id, client_reference_id: ref, customer_details: { email, name: "Live Buyer" } });
+  sessions.cs_live_vvvvvvvvvvvv = mk("cs_live_vvvvvvvvvvvv", "CEO-Verify@example.com", "TEST-REF-01");
+  sessions.cs_live_rrrrrrrrrrrr = mk("cs_live_rrrrrrrrrrrr", "real@example.com", "TEST-REF-01");
+  const sx = { session: async (id) => sessions[id], sessionByPI: async () => null, charge: async () => ({}), list: async () => ({ data: [] }) };
+  for (const id of ["cs_live_vvvvvvvvvvvv", "cs_live_rrrrrrrrrrrr"]) {
+    await handleEvent(live, live.DB, sx, { type: "checkout.session.completed", created: Math.floor(Date.UTC(2026, 11, 10, 15) / 1000), data: { object: sessions[id] } });
+  }
+  const { hubspot, Budget } = await import("../src/services.js");
+  const v = order("cs_live_vvvvvvvvvvvv"), r = order("cs_live_rrrrrrrrrrrr");
+  await syncOrder(live, live.DB, hubspot(live, new Budget(20)), v);
+  await syncOrder(live, live.DB, hubspot(live, new Budget(20)), r);
+  const dv = deals[order(v.id).hs_deal_id].properties, dr = deals[order(r.id).hs_deal_id].properties;
+  assert.equal(dv.internal_test_record, "Yes"); assert.equal(order(v.id).commission_cents, 0); assert.equal(order(v.id).partner_code_status, "internal_test");
+  assert.equal(dr.internal_test_record, ""); assert.equal(order(r.id).partner_code_status, "unrecognized"); assert.equal(order(r.id).commission_cents, 0);
+  const subj = live.DB.raw.prepare("SELECT subject FROM outbox WHERE order_id = ? AND kind = 'alert_new'").get(v.id).subject;
+  assert.match(subj, /^\[INTERNAL TEST - do not fulfill\]/);
+  console.log("ok live: CEO verification order flagged internal test, no commission; real order not flagged; empty code list earns nothing");
+}
 console.log("\nALL FLOW TESTS PASSED");
