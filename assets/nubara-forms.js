@@ -6,6 +6,7 @@
   "use strict";
   var NAVY = "#1B2A4A", GOLD = "#C9A227";
   var css =
+    "form[hidden]{display:none!important}" +
     ".nf-err{display:block;margin-top:6px;font-size:13.5px;font-weight:600;color:#B3261E;line-height:1.35}" +
     ".nf-hint{display:block;margin-top:6px;font-size:13.5px;color:#5A6275}" +
     ".nf-hint button{background:none;border:0;padding:0;font:inherit;font-weight:700;color:" + NAVY + ";text-decoration:underline;cursor:pointer}" +
