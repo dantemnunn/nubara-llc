@@ -99,7 +99,7 @@
   "use strict";
   // Payments Worker address: test Worker on the preview site, live Worker only on nubaragroup.com.
   var LIVE = /(^|\.)nubaragroup\.com$/i.test(location.hostname);
-  var API = LIVE ? "https://nubara-payments.REPLACE.workers.dev" : "https://nubara-payments-test.REPLACE.workers.dev";
+  var API = LIVE ? "https://nubara-payments.nubarallc.workers.dev" : "https://nubara-payments-test.nubarallc.workers.dev";
   var id = new URLSearchParams(location.search).get("session_id") || "";
   try { if (id) sessionStorage.setItem("nb_session", id); else id = sessionStorage.getItem("nb_session") || ""; } catch (e) {}
   // Remove the session ID from the address bar and history once read.
