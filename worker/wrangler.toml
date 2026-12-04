@@ -14,7 +14,7 @@ crons = ["0 * * * *"]          # hourly: retries, reconciliation, reminders, 8 A
 [[d1_databases]]
 binding = "DB"
 database_name = "nubara-orders-test"
-database_id = "REPLACE_WITH_D1_ID"
+database_id = "97c81737-7a93-41ac-bffc-462fb4778a9f"
 
 [[send_email]]
 name = "ALERTS"                # Cloudflare Email Routing: verified destination addresses only
