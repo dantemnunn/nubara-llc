@@ -1,23 +1,22 @@
 // HubSpot internal names. Confirm against the portal after the fields are created
 // (HubSpot builds internal names from labels) and adjust here if any differ.
+// Free HubSpot plan: 10 custom deal properties max. Only these 10 are custom; the
+// rest of the order (product, partner code, commission, refunds, processing start,
+// commission eligibility) goes into the standard deal "description" field as text.
 export const HS = {
-  // Deal fields
+  // Deal fields (custom, 10)
   orderSource: "order_source",
   sessionId: "stripe_checkout_session_id",
-  product: "product_purchased",
-  amountPaid: "amount_paid",
-  amountRefunded: "amount_refunded",
   paymentStatus: "payment_status",
   purchasedAt: "purchased_at",
-  processingStarts: "processing_starts",
   deliveryDue: "delivery_due",
   refundDeadline: "refund_deadline",
   fulfillment: "fulfillment_status",
   partnerCode: "partner_code",
-  commissionAmount: "commission_amount",
   commissionStatus: "commission_status",
-  commissionEligible: "commission_eligible_on",
   testRecord: "internal_test_record",
+  // Deal field (standard)
+  details: "description",
   // Contact fields used by the confirmation email
   latestDue: "latest_order_delivery_due",
   latestOrderId: "latest_order_id",

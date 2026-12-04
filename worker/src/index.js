@@ -197,27 +197,34 @@ async function applyDispute(db, o, d) {
 
 // ======================= HubSpot sync (resumable, safe to repeat) =======================
 function dealProps(o, env) {
+  const money2 = (c) => ((c || 0) / 100).toFixed(2);
+  const details = [
+    `Product: ${PRODUCT.name}`,
+    `Paid: $${money2(o.amount_paid)}`,
+    `Refunded: $${money2(o.amount_refunded)}`,
+    `Partner code: ${o.partner_code ? o.partner_code + (o.partner_code_status === "unrecognized" ? " (not approved - no commission)" : "") : "none"}`,
+    `Commission: $${money2(o.commission_cents)}${o.commission_status ? " (" + o.commission_status + ")" : ""}`,
+    o.commission_eligible_on ? `Commission eligible on: ${etDateKey(o.commission_eligible_on)}` : null,
+    o.processing_start ? `Processing starts: ${formatET(o.processing_start)}` : null,
+    o.delivery_due ? `Delivery due: ${formatET(o.delivery_due)}` : null,
+    o.refund_deadline ? `Refund deadline: ${formatET(o.refund_deadline)}` : null,
+  ].filter(Boolean).join("\n");
   const p = {
     [HS.orderSource]: "website_checkout",
     [HS.sessionId]: o.id,
-    [HS.product]: PRODUCT.key,
-    amount: (o.amount_paid / 100).toFixed(2),
-    [HS.amountPaid]: (o.amount_paid / 100).toFixed(2),
-    [HS.amountRefunded]: (o.amount_refunded / 100).toFixed(2),
+    amount: money2(o.amount_paid),
     [HS.paymentStatus]: o.payment_status,
     [HS.partnerCode]: o.partner_code ? `${o.partner_code}${o.partner_code_status === "unrecognized" ? " (unrecognized)" : ""}` : "",
-    [HS.commissionAmount]: (o.commission_cents / 100).toFixed(2),
     [HS.testRecord]: o.livemode ? "" : "Yes",
+    [HS.details]: details,
   };
   if (o.purchased_at) Object.assign(p, {
     [HS.purchasedAt]: String(o.purchased_at),
     closedate: String(o.purchased_at),
-    [HS.processingStarts]: String(o.processing_start),
     [HS.deliveryDue]: String(o.delivery_due),
     [HS.refundDeadline]: String(o.refund_deadline),
   });
   if (o.commission_status) p[HS.commissionStatus] = o.commission_status;
-  if (o.commission_eligible_on) p[HS.commissionEligible] = String(Date.parse(etDateKey(o.commission_eligible_on))); // date field = UTC midnight
   return p;
 }
 
