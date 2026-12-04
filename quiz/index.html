@@ -140,6 +140,7 @@
 
 <footer>© 2026 NUBARA Group · <a href="../">nubaragroup.com</a> · A quick self-check, not a full audit.</footer>
 
+<script src="../assets/nubara-consent.js"></script>
 <script src="../assets/nubara-forms.js"></script>
 <script>
 (function(){
@@ -309,6 +310,11 @@
     lead.querySelector('[name=quiz_result]').value = r.title;
     if (window.NubaraForm) NubaraForm(lead.querySelector("form"), {
       service: "Free Visibility Check (from Visibara Quiz)",
+      hubspot: { formId: "bd1d5502-24a1-41c9-8a3d-bc6a8e1bed82", testFormId: "19f208b6-6dd2-4801-86a4-e3a992b8c9b2", fields: function(d){ return {
+        firstname: NubaraForm.first(d.name), lastname: NubaraForm.last(d.name), email: d.email, phone: d.phone,
+        company: d.business_name, city_and_state: d.city_state,
+        visibara_quiz_result: NubaraForm.pick({"Your Google Business":"google_business_profile","Your website":"website","Your directory":"directory_listings","Your AI search":"ai_search_visibility","Your social":"social_media_presence","You're in good shape":"good_shape"}, d.quiz_result),
+        how_did_you_hear_about_us: "visibara_quiz", inquiry_type: "visibara_quiz_request" }; } },
       subject: function(d){ return "Free Visibility Check (Visibara Quiz): " + (d.business_name||"New request") + (d.city_state ? " (" + d.city_state + ")" : ""); },
       success: function(d){ return { title: "Request received!", body: "Thanks, " + (String(d.name||"").trim().split(/\s+/)[0]||"there") + ". Our team will review " + (d.business_name||"your business") + " and reach out within 1 business day.", nextHref: SCORE_URL, nextText: "See the $149 Visibara Score" }; }
     });

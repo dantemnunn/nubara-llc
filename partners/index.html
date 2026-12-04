@@ -127,6 +127,7 @@
   </div>
 </footer>
 
+<script src="../assets/nubara-consent.js"></script>
 <script src="../assets/nubara-forms.js"></script>
 <script>
 /* ===== PARTNER PROGRAM NUMBERS: change only these (leadership decides) ===== */
@@ -160,6 +161,12 @@ var PP = {
   });
   NubaraForm(document.getElementById('partner-form'), {
     service: 'Partner Program Application',
+    hubspot: { formId: 'edc19218-4bed-459e-a4ac-62d46c844b76', testFormId: '690b547b-3dbf-408b-b5c9-abca2bd57200', fields: function(d){ return {
+      firstname: NubaraForm.first(d.name), lastname: NubaraForm.last(d.name), email: d.email, phone: d.phone,
+      jobtitle: d.business_or_role, city_and_state: d.city_state, message: d.message,
+      partner_network: NubaraForm.pick({'I work with':'works_with_businesses',"I'm a business":'business_owner',"I'm a past":'past_client','Community':'community_group','Other':'other'}, d.network),
+      agreed_to_partner_program_rules: d.agreed_to_rules === 'Yes' ? 'true' : '',
+      inquiry_type: 'partner_application' }; } },
     subject: function (d) { return 'Partner Application: ' + (d.name || 'New applicant') + (d.city_state ? ' (' + d.city_state + ')' : ''); },
     success: function (d) { return { title: 'Application received!', body: 'Thanks, ' + (String(d.name||'').trim().split(/\s+/)[0] || 'there') + '. We will review your application and reply within 2 business days with next steps and your referral code if approved.' }; }
   });
