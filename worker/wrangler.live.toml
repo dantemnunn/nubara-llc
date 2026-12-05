@@ -5,6 +5,9 @@
 #   STRIPE_WEBHOOK_SECRET  signing secret of the LIVE webhook endpoint (whsec_...)
 #   HUBSPOT_TOKEN          same HubSpot private app token as the test Worker
 #   ADMIN_TOKEN            random string for the manual backfill endpoint
+#   INTERNAL_TEST_EMAILS   email(s) used for CEO verification purchases (comma-separated). Kept as a
+#                          secret because this repository is public. Those orders are flagged internal
+#                          test in HubSpot, earn no commission and never enter the fulfillment queue.
 name = "nubara-payments"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
@@ -26,7 +29,6 @@ SITE_URL = "https://www.nubaragroup.com"
 ALLOWED_ORIGINS = "https://www.nubaragroup.com,https://nubaragroup.com"
 VISIBARA_PAYMENT_LINK = "plink_1Ud63DDntg8u1gzXJLa00y1B"   # live "Visibara Score" $149 link, confirmed via API
 APPROVED_PARTNER_CODES = ""      # CEO-approved codes only, comma-separated. Empty = no code earns commission.
-INTERNAL_TEST_EMAILS = "dante.marquis@icloud.com"   # live orders from these emails = internal test: flagged in HubSpot, no commission
 ALERT_MODE = "email"
 ALERT_FROM = "orders@nubaragroup.com"
 ALERT_TO = "nubaraalerts@gmail.com"
