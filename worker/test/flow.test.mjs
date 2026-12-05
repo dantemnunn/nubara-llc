@@ -256,6 +256,14 @@ console.log("ok v2 reminders: behind target -> team only; promise missed -> team
   assert.equal(dr.internal_test_record, ""); assert.equal(order(r.id).partner_code_status, "unrecognized"); assert.equal(order(r.id).commission_cents, 0);
   const subj = live.DB.raw.prepare("SELECT subject FROM outbox WHERE order_id = ? AND kind = 'alert_new'").get(v.id).subject;
   assert.match(subj, /^\[INTERNAL TEST - do not fulfill\]/);
+  assert.equal(order(v.id).fulfillment_status, "closed"); assert.equal(dv.fulfillment_status, "closed");
+  assert.equal(order(r.id).fulfillment_status, "not_started");
+  { const { default: w } = await import("../src/index.js"); const realNow2 = Date.now;
+    Date.now = () => Date.parse("2026-12-21T15:00:00Z");   // well past every deadline of both orders
+    await w.scheduled({}, live, ctx); await settle(); Date.now = realNow2;
+    const k = (id) => live.DB.raw.prepare("SELECT kind FROM outbox WHERE order_id = ?").all(id).map((x) => x.kind);
+    assert.ok(!k(v.id).some((x) => /reminder|at_risk|behind|overdue|refund_owed/.test(x)), "verification order must not get reminders");
+    assert.ok(k(r.id).includes("overdue")); }
   console.log("ok live: CEO verification order flagged internal test, no commission; real order not flagged; empty code list earns nothing");
 }
 console.log("\nALL FLOW TESTS PASSED");

@@ -71,6 +71,10 @@ function isInternalTest(env, o) {
   return Boolean(o.email) && list.includes(String(o.email).toLowerCase());
 }
 
+// A live order made by an internal test address (the CEO's verification purchase). It never enters
+// the customer fulfillment queue: no reminders, not in the daily due list, fulfillment status "closed".
+const isLiveInternalTest = (env, o) => Boolean(o.livemode) && isInternalTest(env, o);
+
 // ======================= order creation from a session =======================
 async function upsertFromSession(env, db, session, eventMs) {
   if (session.payment_link !== env.VISIBARA_PAYMENT_LINK) return null; // not our product
@@ -107,7 +111,7 @@ function markPaid(env, o, amountTotal, paidMs) {
   o.processing_start = d.processingStart;
   o.delivery_due = d.deliveryDue;
   o.refund_deadline = d.refundDeadline;
-  o.fulfillment_status = o.fulfillment_status || FUL.notStarted;
+  o.fulfillment_status = o.fulfillment_status || (isLiveInternalTest(env, o) ? FUL.closed : FUL.notStarted);
   if (o.partner_code_status === "approved") {
     o.commission_status = o.commission_status || COMM.pending;
     o.commission_cents = commissionFor(o);
@@ -266,7 +270,7 @@ export async function syncOrder(env, db, hs, o) {
             ...props,
             dealname: `Visibara Score – ${[o.first_name, o.last_name].filter(Boolean).join(" ") || o.email}`,
             pipeline: PIPELINE, dealstage: STAGE_CLOSED_WON, hubspot_owner_id: CEO_OWNER_ID,
-            [HS.fulfillment]: FUL.notStarted,
+            [HS.fulfillment]: isLiveInternalTest(env, o) ? FUL.closed : FUL.notStarted,
           },
           associations: [{ to: { id: o.hs_contact_id }, types: [{ associationCategory: "HUBSPOT_DEFINED", associationTypeId: DEAL_TO_CONTACT }] }],
         });
@@ -401,6 +405,7 @@ async function reminders(env, db) {
     `SELECT * FROM orders WHERE purchased_at IS NOT NULL AND payment_status IN ('paid','partially_refunded','disputed','dispute_won')
      AND COALESCE(fulfillment_status,'not_started') NOT IN ('delivered','closed')`).all()).results;
   for (const o of open) {
+    if (isLiveInternalTest(env, o)) continue;   // verification purchase: not a customer commitment
     const who = `${o.first_name || ""} ${o.last_name || ""} <${o.email}>`.trim();
     const target = internalDue(env, o);     // team goal (1 business day)
     const promise = o.delivery_due;          // what the customer was promised
@@ -426,7 +431,7 @@ async function reminders(env, db) {
   // Daily "due today" list at 8 AM ET on business days (by internal target).
   if (etHour(t) === 8 && isBusinessMoment(t)) {
     const today = etDateKey(t);
-    const due = open.filter((o) => etDateKey(internalDue(env, o)) === today);
+    const due = open.filter((o) => !isLiveInternalTest(env, o) && etDateKey(internalDue(env, o)) === today);
     if (due.length) await enqueue(db, "digest", `due_today:${today}`, "email", `Due today: ${due.length} Visibara Score order(s)`,
       due.map((o) => `- ${o.first_name || ""} ${o.last_name || ""} <${o.email}>, internal target ${formatET(internalDue(env, o))} (customer promise ${formatET(o.delivery_due)})`).join("\n"));
   }
