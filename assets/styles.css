@@ -35,7 +35,7 @@ h1, h2, h3 {
 /* Header */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: linear-gradient(90deg, rgba(18, 29, 53, .93) 0%, rgba(18, 29, 53, .62) 35%, rgba(18, 29, 53, .18) 100%), url("header-dashboard.jpg") center 45% / cover no-repeat, #121D35;
+  background: linear-gradient(90deg, rgba(18, 29, 53, .93) 0%, rgba(18, 29, 53, .62) 35%, rgba(18, 29, 53, .18) 100%), url("header-dashboard.webp") center 45% / cover no-repeat, #121D35;
   border-bottom: 2px solid rgba(201, 162, 39, .6);
 }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 84px; gap: 20px; }
@@ -66,7 +66,7 @@ h1, h2, h3 {
   background:
     linear-gradient(90deg, rgba(18, 29, 53, .95) 0%, rgba(18, 29, 53, .82) 38%, rgba(18, 29, 53, .30) 75%, rgba(18, 29, 53, .15) 100%),
     linear-gradient(0deg, rgba(18, 29, 53, .55) 0%, rgba(18, 29, 53, 0) 30%),
-    url("atlanta-skyline.jpg") center 40% / cover no-repeat,
+    url("atlanta-skyline.webp") center 40% / cover no-repeat,
     var(--navy-deep);
   color: var(--cream);
   padding: 120px 0 140px;
@@ -107,7 +107,7 @@ h1, h2, h3 {
 .check-strip {
   background:
     linear-gradient(90deg, rgba(18, 29, 53, .92) 0%, rgba(18, 29, 53, .78) 50%, rgba(18, 29, 53, .45) 100%), linear-gradient(0deg, rgba(18, 29, 53, .92) 0%, rgba(18, 29, 53, .2) 45%),
-    url("team-meeting.jpg") center 45% / cover no-repeat,
+    url("team-meeting.webp") center 45% / cover no-repeat,
     var(--navy);
   color: var(--cream); padding: 90px 0 80px; border-top: 3px solid var(--gold);
 }
@@ -234,7 +234,7 @@ section { padding: 96px 0; }
   .hero {
     background:
       linear-gradient(180deg, rgba(18, 29, 53, .88) 0%, rgba(18, 29, 53, .80) 60%, rgba(18, 29, 53, .92) 100%),
-      url("atlanta-skyline.jpg") 62% 40% / cover no-repeat,
+      url("atlanta-skyline.webp") 62% 40% / cover no-repeat,
       var(--navy-deep);
   }
   .cta-band { padding: 40px 26px; }
@@ -290,7 +290,7 @@ section { padding: 96px 0; }
 @media (max-width: 520px) { .quiz-promo { flex-direction: column; align-items: stretch; text-align: left; } .qp-btn { text-align: center; } }
 
 /* Photo panel behind "See what customers see" */
-.check-photo { background: linear-gradient(160deg, rgba(18, 29, 53, .82) 0%, rgba(27, 42, 74, .78) 55%, rgba(18, 29, 53, .90) 100%), url(check-team.jpg) center / cover no-repeat, var(--navy); border-radius: 22px; padding: 36px 30px; box-shadow: 0 24px 60px rgba(18, 29, 53, .22); border-top: 4px solid var(--gold); }
+.check-photo { background: linear-gradient(160deg, rgba(18, 29, 53, .82) 0%, rgba(27, 42, 74, .78) 55%, rgba(18, 29, 53, .90) 100%), url(check-team.webp) center / cover no-repeat, var(--navy); border-radius: 22px; padding: 36px 30px; box-shadow: 0 24px 60px rgba(18, 29, 53, .22); border-top: 4px solid var(--gold); }
 .check-photo .eyebrow { color: var(--gold-soft); }
 .check-photo h2 { color: #fff; }
 .check-photo p { color: rgba(255, 248, 231, .88); }
@@ -300,13 +300,13 @@ section { padding: 96px 0; }
 @media (max-width: 520px) { .check-photo { padding: 28px 20px; } }
 
 /* Section photos (added Nov 21) */
-.steps-section { background: linear-gradient(180deg, rgba(18, 29, 53, .88), rgba(27, 42, 74, .84)), url(office-floor.jpg) center / cover no-repeat, var(--navy); }
+.steps-section { background: linear-gradient(180deg, rgba(18, 29, 53, .88), rgba(27, 42, 74, .84)), url(office-floor.webp) center / cover no-repeat, var(--navy); }
 .steps-section .section-head .eyebrow { color: var(--gold-soft); }
 .steps-section .section-head h2 { color: #fff; }
 .steps-section .section-head p { color: rgba(255, 248, 231, .85); }
-#why { background: linear-gradient(180deg, rgba(255, 248, 231, .90) 0%, rgba(255, 248, 231, .80) 55%, rgba(255, 248, 231, .55) 100%), url(savannah-riverfront.jpg) center 70% / cover no-repeat, var(--cream); }
-#score .cta-band { background: linear-gradient(120deg, rgba(18, 29, 53, .94), rgba(27, 42, 74, .86) 60%, rgba(36, 54, 92, .80)), url(cafe-business.jpg) center / cover no-repeat, var(--navy); }
-#contact .cta-band { background: linear-gradient(120deg, rgba(18, 29, 53, .93), rgba(27, 42, 74, .82) 60%, rgba(36, 54, 92, .70)), url(atlanta-ballpark.jpg) center 60% / cover no-repeat, var(--navy); }
+#why { background: linear-gradient(180deg, rgba(255, 248, 231, .90) 0%, rgba(255, 248, 231, .80) 55%, rgba(255, 248, 231, .55) 100%), url(savannah-riverfront.webp) center 70% / cover no-repeat, var(--cream); }
+#score .cta-band { background: linear-gradient(120deg, rgba(18, 29, 53, .94), rgba(27, 42, 74, .86) 60%, rgba(36, 54, 92, .80)), url(cafe-business.webp) center / cover no-repeat, var(--navy); }
+#contact .cta-band { background: linear-gradient(120deg, rgba(18, 29, 53, .93), rgba(27, 42, 74, .82) 60%, rgba(36, 54, 92, .70)), url(atlanta-ballpark.webp) center 60% / cover no-repeat, var(--navy); }
 /* Hero eyebrow + service pills */
 .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 12px; }
 .hero-eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--gold); }
@@ -337,7 +337,7 @@ section { padding: 96px 0; }
 
 .pk-list { align-content: start; }
 /* Packages: 5 side by side over office photo */
-.pk-section { background: linear-gradient(180deg, rgba(18, 29, 53, .90), rgba(18, 29, 53, .82)), url(packages-office.jpg) center 70% / cover no-repeat, var(--navy-deep); }
+.pk-section { background: linear-gradient(180deg, rgba(18, 29, 53, .90), rgba(18, 29, 53, .82)), url(packages-office.webp) center 70% / cover no-repeat, var(--navy-deep); }
 .pk-section .section-head .eyebrow { color: var(--gold-soft); }
 .pk-section .section-head h2 { color: #fff; }
 .pk-section .section-head p { color: rgba(255, 248, 231, .85); }
@@ -356,7 +356,7 @@ section { padding: 96px 0; }
 @media (max-width: 760px) { .pk-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .pk-grid { grid-template-columns: 1fr; } .pk-list, .pk-feature ul { font-size: 15px; } }
 
-.pk-section { background: linear-gradient(180deg, rgba(18, 29, 53, .80), rgba(18, 29, 53, .70)), url(packages-office.jpg) center 70% / cover no-repeat, var(--navy-deep); }
+.pk-section { background: linear-gradient(180deg, rgba(18, 29, 53, .80), rgba(18, 29, 53, .70)), url(packages-office.webp) center 70% / cover no-repeat, var(--navy-deep); }
 .pk-feature { border: 2px solid var(--gold); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
 /* Contact Sales */
 .sales-section { padding: 72px 0; background: var(--cream); }
@@ -435,7 +435,7 @@ section { padding: 96px 0; }
    ============================================================ */
 
 /* Contrast: header stays dark enough behind the menu on every screen */
-.site-header { background: linear-gradient(90deg, rgba(18, 29, 53, .95) 0%, rgba(18, 29, 53, .88) 40%, rgba(18, 29, 53, .78) 100%), url("header-dashboard.jpg") center 45% / cover no-repeat, #121D35; }
+.site-header { background: linear-gradient(90deg, rgba(18, 29, 53, .95) 0%, rgba(18, 29, 53, .88) 40%, rgba(18, 29, 53, .78) 100%), url("header-dashboard.webp") center 45% / cover no-repeat, #121D35; }
 .nav-links a { opacity: 1; }
 .brand-tag { color: var(--gold-soft); text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
 
@@ -450,10 +450,10 @@ section { padding: 96px 0; }
 .check-tile span { color: rgba(255, 248, 231, .86); }
 .check-num { background: rgba(18, 29, 53, .9); }
 #check .check-photo .eyebrow { color: var(--gold-soft); }
-.check-photo { background: linear-gradient(160deg, rgba(18, 29, 53, .90) 0%, rgba(27, 42, 74, .86) 55%, rgba(18, 29, 53, .94) 100%), url(check-team.jpg) center / cover no-repeat, var(--navy); }
+.check-photo { background: linear-gradient(160deg, rgba(18, 29, 53, .90) 0%, rgba(27, 42, 74, .86) 55%, rgba(18, 29, 53, .94) 100%), url(check-team.webp) center / cover no-repeat, var(--navy); }
 .cta-band p { color: rgba(255, 248, 231, .9); }
-#score .cta-band { background: linear-gradient(120deg, rgba(18, 29, 53, .96), rgba(27, 42, 74, .92) 60%, rgba(36, 54, 92, .88)), url(cafe-business.jpg) center / cover no-repeat, var(--navy); }
-#contact .cta-band { background: linear-gradient(120deg, rgba(18, 29, 53, .96), rgba(27, 42, 74, .90) 60%, rgba(36, 54, 92, .84)), url(atlanta-ballpark.jpg) center 60% / cover no-repeat, var(--navy); }
+#score .cta-band { background: linear-gradient(120deg, rgba(18, 29, 53, .96), rgba(27, 42, 74, .92) 60%, rgba(36, 54, 92, .88)), url(cafe-business.webp) center / cover no-repeat, var(--navy); }
+#contact .cta-band { background: linear-gradient(120deg, rgba(18, 29, 53, .96), rgba(27, 42, 74, .90) 60%, rgba(36, 54, 92, .84)), url(atlanta-ballpark.webp) center 60% / cover no-repeat, var(--navy); }
 #services .svc-foot a { color: var(--gold-soft); }
 
 /* Mobile: free-check button stays visible next to the menu; smaller cookie bar */
@@ -537,3 +537,5 @@ section { padding: 96px 0; }
 .cr-offer-primary li b { color: var(--gold-soft); }
 .cr-flag { align-self: flex-start; background: var(--gold); color: #0B1426; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; margin-bottom: 10px; }
 @media (max-width: 900px) { .cr-offer-primary { transform: none; } }
+/* WebP wrapper must not change layout */
+.service-photo picture { display: contents; }

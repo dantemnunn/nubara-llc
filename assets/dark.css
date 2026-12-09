@@ -2,7 +2,7 @@
 body { background: var(--navy-deep); color: var(--cream); }
 #services, #check { background: var(--navy-deep); }
 #sales { background: var(--navy); }
-#why { background: linear-gradient(180deg, rgba(18,29,53,.92) 0%, rgba(18,29,53,.86) 55%, rgba(18,29,53,.78) 100%), url(savannah-riverfront.jpg) center 70% / cover no-repeat, var(--navy-deep); }
+#why { background: linear-gradient(180deg, rgba(18,29,53,.92) 0%, rgba(18,29,53,.86) 55%, rgba(18,29,53,.78) 100%), url(savannah-riverfront.webp) center 70% / cover no-repeat, var(--navy-deep); }
 #services h2, #services h3, #sales h2, #why h2, #why h3, #check h2, #check h3 { color: var(--cream); }
 #services .section-head .eyebrow, #sales .eyebrow, #why .section-head .eyebrow, #check .eyebrow { color: var(--gold); }
 #services .section-head p, #sales .sales-copy p, #sales p, #why .section-head p, #check p { color: rgba(255,248,231,.78); }
