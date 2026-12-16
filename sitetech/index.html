@@ -120,7 +120,7 @@
 <script>
 (function(){
   /* SiteTech inquiries are labelled "SiteTech" so they stay separate from marketing leads.
-     HubSpot delivery is added only after Dante approves the SiteTech Interest form; until then entries go to the clients@ backup email. */
+     Dante's decision (Dec 15 2026): SiteTech entries go by email only (Web3Forms to the team inbox), not HubSpot, for now. */
   NubaraForm(document.getElementById('sitetech-form'), {
     service: 'SiteTech Interest',
     subject: function(d){ return 'SiteTech Interest: ' + (d.company||'New inquiry') + (d.area_of_interest ? ' (' + d.area_of_interest + ')' : ''); },
