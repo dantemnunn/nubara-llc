@@ -267,8 +267,16 @@ p{margin:0}
 .stcard .lbl{margin:22px 0 8px;font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--st)}
 .stcard ul{margin:0;padding-left:18px;display:grid;gap:7px;font-size:15px;color:rgba(255,248,231,.88)}
 .stcard li::marker{color:var(--st)}
-.stcard.wide{grid-column:1/-1}
-.stcard.wide ul{grid-template-columns:1fr 1fr;column-gap:40px}
+.g5{grid-template-columns:repeat(5,1fr)}
+.areas5{gap:16px}
+.areas5 .stcard{padding:24px 18px}
+.areas5 .stcard .n{font-size:26px}
+.areas5 .stcard .chip{font-size:9.5px;padding:4px 7px;letter-spacing:.1em}
+.areas5 .stcard h3{font-size:18px;margin-top:14px}
+.areas5 .stcard p{font-size:14px;line-height:1.6}
+.areas5 .stcard .lbl{font-size:10.5px;margin:16px 0 8px}
+.areas5 .stcard ul{font-size:13.5px;padding-left:16px;gap:6px}
+.areas5 .stcard .note{font-size:12px;margin-top:auto;padding-top:16px}
 .split-img.duo{display:grid;grid-template-rows:1fr 1fr;gap:6px;background:none}
 .split-img.duo>div{background-size:cover;background-position:center}
 .stcard .note{margin-top:18px;font-size:13px;color:rgba(255,248,231,.6)}
@@ -311,6 +319,7 @@ p{margin:0}
 
 /* ---------- tablet ---------- */
 @media (max-width:1100px){
+  .g5{grid-template-columns:repeat(3,1fr)}
   :root{--pad:88px}
   .nav{gap:6px 20px;font-size:14px}
   .g4,.pk-single{grid-template-columns:repeat(2,1fr)}
@@ -319,7 +328,7 @@ p{margin:0}
   .hero h1{font-size:48px}
 }
 @media (max-width:960px){
-  .stcard.wide ul{grid-template-columns:1fr}.split-img.duo{aspect-ratio:auto;grid-template-rows:none}.split-img.duo>div{aspect-ratio:16/10}
+  .g5{grid-template-columns:repeat(2,1fr)}.split-img.duo{aspect-ratio:auto;grid-template-rows:none}.split-img.duo>div{aspect-ratio:16/10}
   .menu-btn{display:flex}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px var(--gut) 24px;background:var(--ink);border-bottom:1px solid rgba(255,248,231,.14);font-family:var(--H);font-size:20px}
   .nav a{padding:16px 0;border-bottom:1px solid rgba(255,248,231,.14)}
@@ -336,6 +345,7 @@ p{margin:0}
 }
 /* ---------- phone ---------- */
 @media (max-width:700px){
+  .g5{grid-template-columns:1fr}
   :root{--pad:72px;--gut:24px}
   .topbar{display:none}
   .brand img{height:50px}
