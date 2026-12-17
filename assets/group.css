@@ -154,6 +154,9 @@ p{margin:0}
 .svc .best{margin-top:16px;font-size:14px;color:var(--muted)}
 .svc .best strong{color:var(--navy)}
 .svc .foot{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.svc .d{color:var(--ink,#1B2A4A);line-height:1.6}
+.svc .fine{margin:-4px 0 14px;font-size:13px;line-height:1.5;color:var(--muted)}
+.svc .foot{margin-top:auto;padding-top:18px}
 .svc .price{font-family:var(--H);font-weight:600;color:var(--gold-d)}
 .svc .foot a{font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px}
 
