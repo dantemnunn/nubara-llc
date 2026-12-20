@@ -301,10 +301,10 @@
     var p1 = el("div",{"class":"panel"}); var h1 = el("h3"); h1.innerHTML = ICONS.why; h1.appendChild(document.createTextNode("Why it matters")); p1.appendChild(h1); p1.appendChild(el("p",null,r.why)); app.appendChild(p1);
     var p2 = el("div",{"class":"panel fix"}); var h2 = el("h3"); h2.innerHTML = ICONS.fix; h2.appendChild(document.createTextNode(key==="none" ? "Your next step" : "Your first fix")); p2.appendChild(h2); p2.appendChild(el("p",null,r.fix)); app.appendChild(p2);
     var cta = el("div",{"class":"cta"});
-    cta.appendChild(el("span",{"class":"price"},"VISIBARA SCORE · $149"));
-    cta.appendChild(el("h3",null,"Want the full picture?"));
-    cta.appendChild(el("p",null,"We check your Google profile and reviews, website, social pages, AI search answers, and whether you're listed on key directories, then score you out of 100 with a clear list of what to fix first."));
-    var a = el("a",{"class":"btn",href:SCORE_URL}); a.innerHTML = "Get your Visibara Score " + ICONS.arrow; cta.appendChild(a);
+    cta.appendChild(el("span",{"class":"price"},"VISIBARA VISIBILITY KICKSTART · $149"));
+    cta.appendChild(el("h3",null,"Want to know exactly what to fix first?"));
+    cta.appendChild(el("p",null,"Get your 100-point Visibara Score, a 30-day action plan, and a live 30-minute walkthrough with our team. $149 credited toward any monthly plan if you start within 30 days."));
+    var a = el("a",{"class":"btn",href:SCORE_URL}); a.innerHTML = "Get My Kickstart " + ICONS.arrow; cta.appendChild(a);
     var c = el("div",{"class":"center"}); c.appendChild(el("a",{"class":"link",href:"#lead"},"Not ready? Get a Free Visibility Check from our team")); cta.appendChild(c);
     app.appendChild(cta);
     var lead = el("div",{"class":"lead-box",id:"lead"});
@@ -332,7 +332,7 @@
         visibara_quiz_result: NubaraForm.pick({"Your Google Business":"google_business_profile","Your website":"website","Your directory":"directory_listings","Your AI search":"ai_search_visibility","Your social":"social_media_presence","You're in good shape":"good_shape"}, d.quiz_result),
         how_did_you_hear_about_us: "visibara_quiz", inquiry_type: "visibara_quiz_request" }; } },
       subject: function(d){ return "Free Visibility Check (Visibara Quiz): " + (d.business_name||"New request") + (d.city_state ? " (" + d.city_state + ")" : ""); },
-      success: function(d){ return { title: "Request received!", body: "Thanks, " + (String(d.name||"").trim().split(/\s+/)[0]||"there") + ". Our team will review " + (d.business_name||"your business") + " and reach out within 1 business day.", nextHref: SCORE_URL, nextText: "See the $149 Visibara Score" }; }
+      success: function(d){ return { title: "Request received!", body: "Thanks, " + (String(d.name||"").trim().split(/\s+/)[0]||"there") + ". Our team will review " + (d.business_name||"your business") + " and reach out within 1 business day.", nextHref: SCORE_URL, nextText: "See the $149 Visibility Kickstart" }; }
     });
     var rt = el("div",{"class":"retake"}); var again = el("button",{"class":"textbtn",type:"button"},"↻ Retake the quiz");
     again.addEventListener("click",function(){ app.removeAttribute("data-result"); choices=[]; step=-1; render(); window.scrollTo(0,0); });

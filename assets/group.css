@@ -392,3 +392,5 @@ p{margin:0}
   .foot-top{gap:32px 20px}
   .foot-col{flex:1 1 40%}
 }
+
+.card .credit{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--gold-d);font-weight:600}
