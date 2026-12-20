@@ -279,6 +279,11 @@ p{margin:0}
 .areas5 .stcard{padding:24px 18px}
 .areas5 .stcard .n{font-size:26px}
 .areas5 .stcard .chip{font-size:9.5px;padding:4px 7px;letter-spacing:.1em}
+.stcard .chip.now{color:var(--gold-s);border-color:var(--gold-s)}
+.svc4 .stcard{padding:28px 22px}
+.svc4 .stcard h3{font-size:20px}
+.svc4 .stcard p{font-size:15px}
+.svc4 .stcard ul{font-size:14.5px}
 .areas5 .stcard h3{font-size:18px;margin-top:14px}
 .areas5 .stcard p{font-size:14px;line-height:1.6}
 .areas5 .stcard .lbl{font-size:10.5px;margin:16px 0 8px}
