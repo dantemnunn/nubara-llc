@@ -16,60 +16,62 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/group.css?v=20261224a">
   <style>
-    body.card-page{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,#2a3d66 0%,var(--navy) 55%,#111c33 100%);display:flex;align-items:flex-start;justify-content:center;padding:28px 16px 40px;box-sizing:border-box}
-    .bc{width:100%;max-width:420px;background:var(--cream);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-    .bc-top{background:var(--navy);padding:34px 28px 30px;text-align:center;border-bottom:4px solid var(--gold)}
-    .bc-top img{height:74px;width:auto}
-    .bc-top .bc-tag{margin:14px 0 0;color:var(--gold-s);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
-    .bc-id{padding:26px 28px 6px;text-align:center}
-    .bc-id h1{font-family:"Montserrat",sans-serif;font-size:30px;line-height:1.15;margin:0;color:var(--navy)}
-    .bc-id .role{margin:8px 0 0;font-weight:600;color:var(--navy);opacity:.8}
-    .bc-id .divs{margin:12px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
-    .bc-save{display:block;margin:22px 28px 6px;padding:16px;border-radius:10px;background:var(--gold);color:var(--ink,#1B2A4A);font-weight:800;text-align:center;text-decoration:none;font-size:17px}
-    .bc-list{list-style:none;margin:14px 0 0;padding:0 28px}
-    .bc-list a{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid rgba(27,42,74,.12);color:var(--navy);text-decoration:none}
-    .bc-list .ic{flex:0 0 40px;height:40px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center}
-    .bc-list .ic svg{width:18px;height:18px;fill:var(--gold-s)}
-    .bc-list b{display:block;font-size:15px}
-    .bc-list span{display:block;font-size:13px;color:var(--muted)}
-    .bc-cta{margin:18px 28px 0;padding:18px;border-radius:10px;background:var(--navy);color:var(--cream);text-align:center}
-    .bc-cta p{margin:0 0 10px;font-size:14px;opacity:.85}
-    .bc-cta a{color:var(--gold-s);font-weight:700;text-decoration:none}
-    .bc-soc{display:flex;justify-content:center;gap:18px;padding:22px 28px 8px;flex-wrap:wrap}
-    .bc-soc a{color:var(--navy);font-size:14px;font-weight:600}
-    .bc-foot{padding:10px 28px 26px;text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
+    body.card-page{margin:0;min-height:100vh;background:#e9e4d8;display:flex;justify-content:center;padding:32px 16px 48px;box-sizing:border-box;font-family:"Inter",system-ui,sans-serif}
+    .wrapc{width:100%;max-width:560px}
+    .bcard{position:relative;width:100%;aspect-ratio:3.5/2;border-radius:10px;overflow:hidden;box-shadow:0 2px 4px rgba(0,0,0,.12),0 18px 40px rgba(27,42,74,.28);margin:0 0 22px}
+    .front{background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%}
+    .front:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.5%;background:var(--gold)}
+    .front img{width:58%;height:auto}
+    .front p{margin:0;color:var(--gold-s);font-size:clamp(8px,2.2vw,12px);letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+    .back{background:#FFFDF7;display:grid;grid-template-columns:1fr auto;padding:7% 7% 6%;box-sizing:border-box;color:var(--navy)}
+    .back:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2.2%;background:var(--navy)}
+    .back .who h1{font-family:"Montserrat",sans-serif;font-size:clamp(17px,5.2vw,28px);margin:0;line-height:1.1;letter-spacing:-.01em}
+    .back .who .ttl{margin:4px 0 0;font-size:clamp(9px,2.5vw,13px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8a6a10}
+    .back .rule{width:44px;height:2px;background:var(--gold);margin:9% 0 0}
+    .back .co{margin:6px 0 0;font-size:clamp(8.5px,2.3vw,12px);color:#5b6478;line-height:1.45}
+    .back .mark{align-self:start;width:clamp(34px,10vw,54px)}
+    .back ul{grid-column:1/-1;align-self:end;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;font-size:clamp(8.5px,2.4vw,12.5px)}
+    .back li a{color:var(--navy);text-decoration:none;display:flex;gap:6px;align-items:center;white-space:nowrap}
+    .back li svg{width:1.05em;height:1.05em;fill:var(--gold);flex:0 0 auto}
+    .lbl{margin:0 0 8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7a7f8c;font-weight:700}
+    .acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:6px}
+    .save{grid-column:1/-1;display:block;padding:15px;border-radius:8px;background:var(--navy);color:var(--cream);font-weight:700;text-align:center;text-decoration:none;font-size:16px}
+    .acts a.sm{display:block;padding:12px 6px;border-radius:8px;border:1px solid rgba(27,42,74,.25);background:#fff;color:var(--navy);font-weight:600;text-align:center;text-decoration:none;font-size:14px}
+    .more{margin:22px 0 0;text-align:center;font-size:13px;color:#5b6478;line-height:1.7}
+    .more a{color:var(--navy);font-weight:600}
   </style>
 </head>
 <body class="card-page">
-<main class="bc">
-  <div class="bc-top">
+<main class="wrapc">
+  <p class="lbl">Front</p>
+  <div class="bcard front" role="img" aria-label="NUBARA Group business card, front">
     <img src="/assets/nubara-group-logo.png" alt="NUBARA Group" width="1180" height="358">
-    <p class="bc-tag">Brand Today. Grow Tomorrow.</p>
+    <p>Brand Today. Grow Tomorrow.</p>
   </div>
-  <div class="bc-id">
-    <h1>Dante Nunnally</h1>
-    <p class="role">Founder &amp; CEO, NUBARA Group</p>
-    <p class="divs">NUBARA Marketing Agency<br>NUBARA SiteTech<br>Headquartered in Georgia, serving clients nationwide</p>
+  <p class="lbl">Back</p>
+  <div class="bcard back">
+    <div class="who">
+      <h1>Dante Nunnally</h1>
+      <p class="ttl">Founder &amp; CEO</p>
+      <div class="rule"></div>
+      <p class="co">NUBARA Group<br>Marketing Agency &#183; SiteTech</p>
+    </div>
+    <img class="mark" src="/assets/favicon.svg" alt="" aria-hidden="true">
+    <ul>
+      <li><a href="tel:+14707980045"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>470-798-0045</a></li>
+      <li><a href="/"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 0 1-7.7-6h3.4a16 16 0 0 0 1.9 5.7A8 8 0 0 1 12 20zm-2.2-6h4.4A14 14 0 0 1 12 19.4 14 14 0 0 1 9.8 14zm0-4A14 14 0 0 1 12 4.6 14 14 0 0 1 14.2 10zm6.5 4h3.4a8 8 0 0 1-5.3 5.7 16 16 0 0 0 1.9-5.7zm0-4a16 16 0 0 0-1.9-5.7A8 8 0 0 1 19.7 10zM9.6 4.3A16 16 0 0 0 7.7 10H4.3a8 8 0 0 1 5.3-5.7z"/></svg>nubaragroup.com</a></li>
+      <li><a href="mailto:info@nubaragroup.com"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>info@nubaragroup.com</a></li>
+      <li><a href="https://maps.google.com/?q=1995+North+Park+Place+Atlanta+GA+30339" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/></svg>Atlanta, GA</a></li>
+    </ul>
   </div>
-  <a class="bc-save" href="/card/nubara-dante.vcf" download="Dante-Nunnally-NUBARA.vcf">Save Contact</a>
-  <ul class="bc-list">
-    <li><a href="tel:+14707980045"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span><b>Call</b><span>470-798-0045</span></span></a></li>
-    <li><a href="sms:+14707980045"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM7 9h10v2H7zm6 5H7v-2h6zm4-6H7V6h10z"/></svg></span><span><b>Text</b><span>470-798-0045</span></span></a></li>
-    <li><a href="mailto:info@nubaragroup.com"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></span><span><b>Email</b><span>info@nubaragroup.com</span></span></a></li>
-    <li><a href="/"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4a14 14 0 0 1 1.9 4h-3.8A14 14 0 0 1 12 4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h3a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.4-3.6A15.7 15.7 0 0 0 8.1 8zM12 20a14 14 0 0 1-1.9-4h3.8A14 14 0 0 1 12 20zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6a15.7 15.7 0 0 0 1.4-3.6h3a8 8 0 0 1-4.4 3.6zM16.3 14a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg></span><span><b>Website</b><span>nubaragroup.com</span></span></a></li>
-    <li><a href="/sitetech/#consultation"><span class="ic"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14z"/></svg></span><span><b>SiteTech consultation</b><span>Utility &amp; construction contractors</span></span></a></li>
-  </ul>
-  <div class="bc-cta">
-    <p>Want to know how customers find your business online?</p>
-    <a href="/free-check/">Get a Free Visibility Check &rarr;</a>
+  <div class="acts">
+    <a class="save" href="/card/nubara-dante.vcf" download="Dante-Nunnally-NUBARA.vcf">Save Contact</a>
+    <a class="sm" href="tel:+14707980045">Call</a>
+    <a class="sm" href="sms:+14707980045">Text</a>
+    <a class="sm" href="mailto:info@nubaragroup.com">Email</a>
   </div>
-  <div class="bc-soc">
-    <a href="https://www.linkedin.com/company/nubara-llc/" rel="noopener">LinkedIn</a>
-    <a href="https://www.instagram.com/nubaraofficial" rel="noopener">Instagram</a>
-    <a href="https://www.facebook.com/share/1UodZsdjBU/" rel="noopener">Facebook</a>
-    <a href="https://linktr.ee/nubarallcofficial" rel="noopener">Linktree</a>
-  </div>
-  <p class="bc-foot">NUBARA Group, operated by NUBARA LLC<br>1995 North Park Place, Atlanta, GA 30339</p>
+  <p class="more"><a href="/free-check/">Free Visibility Check</a> &nbsp;&#183;&nbsp; <a href="/sitetech/#consultation">SiteTech consultation</a><br>
+  <a href="https://www.linkedin.com/company/nubara-llc/" rel="noopener">LinkedIn</a> &nbsp;&#183;&nbsp; <a href="https://www.instagram.com/nubaraofficial" rel="noopener">Instagram</a> &nbsp;&#183;&nbsp; <a href="https://www.facebook.com/share/1UodZsdjBU/" rel="noopener">Facebook</a> &nbsp;&#183;&nbsp; <a href="https://linktr.ee/nubarallcofficial" rel="noopener">Linktree</a></p>
 </main>
 </body>
 </html>
