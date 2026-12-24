@@ -427,3 +427,6 @@ ol.steps li::marker{font-family:var(--H);font-weight:700;color:var(--gold-d)}
 .soonbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 0;color:var(--cream);font-weight:600;font-size:15px}
 .st .soon,.hero .soon{color:var(--gold-s);border-color:var(--gold-s)}
 .foot-col .addr{line-height:1.5;opacity:.85}
+
+.split-img.full{background-position:center}
+@media (max-width:960px){.split-img.full{aspect-ratio:3/4}}
