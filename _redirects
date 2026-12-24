@@ -1,3 +1,8 @@
 /quiz /marketing/ 301
 /quiz/ /marketing/ 301
 /quiz/* /marketing/ 301
+/giveaway /marketing/ 301
+/giveaway/ /marketing/ 301
+/giveaway/* /marketing/ 301
+/qr /marketing/ 301
+/qr/ /marketing/ 301
