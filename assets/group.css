@@ -470,3 +470,8 @@ ol.steps li::marker{font-family:var(--H);font-weight:700;color:var(--gold-d)}
 .faq summary:after{content:"+";position:absolute;right:0;top:15px;font-size:26px;color:var(--gold);font-weight:400}
 .faq details[open] summary:after{content:"\2013"}
 .faq details p{margin:0 0 20px;color:var(--muted);line-height:1.7}
+
+/* Home: leadership line + founder's note link */
+.home-lead{border-top:1px solid rgba(255,248,231,.22);padding-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px}
+.home-lead p{margin:0;color:var(--cream);font-size:16px;flex-basis:100%}
+.home-lead p strong{color:var(--gold-s)}
