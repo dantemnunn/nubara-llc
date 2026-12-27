@@ -447,3 +447,16 @@ ol.steps li::marker{font-family:var(--H);font-weight:700;color:var(--gold-d)}
 .st-standard .std .n{display:block;font-family:"Montserrat",sans-serif;font-weight:700;font-size:15px;color:var(--gold);letter-spacing:.08em;margin-bottom:10px}
 .st-standard .std h3{margin:0 0 8px;font-size:20px;color:var(--navy)}
 .st-standard .std p{margin:0;line-height:1.65;color:var(--muted)}
+
+/* SiteTech: services intro as photo band with a text card */
+.st-band{position:relative;background-color:var(--navy);background-size:cover;background-position:center 58%;background-repeat:no-repeat;min-height:860px;display:flex;align-items:center}
+.st-band:before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(15,24,44,.55) 0%,rgba(15,24,44,.12) 50%,rgba(15,24,44,0) 100%)}
+.st-band .wrap{position:relative;width:100%;display:flex;justify-content:flex-end}
+.st-band-card{max-width:520px;background:rgba(18,29,52,.93);border-top:3px solid var(--gold);padding:44px 44px 40px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.st-band-card .eyebrow{color:var(--gold-s)}
+.st-band-card .h2{color:var(--cream);margin-top:6px}
+.st-band-card .lead{color:rgba(255,248,231,.85);margin-bottom:0}
+@media (max-width:960px){.st-band{min-height:0;display:block;background-size:100% auto;background-position:center top;padding:calc(133.33vw - 72px) 0 36px}
+.st-band:before{display:none}
+.st-band .wrap{display:block}
+.st-band-card{max-width:none;padding:30px 26px}}
