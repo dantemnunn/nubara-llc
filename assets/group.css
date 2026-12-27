@@ -430,3 +430,10 @@ ol.steps li::marker{font-family:var(--H);font-weight:700;color:var(--gold-d)}
 
 .split-img.full{background-position:center}
 @media (max-width:960px){.split-img.full{aspect-ratio:3/4}}
+
+/* SiteTech: services intro paired with vertical utility photo */
+.st-intro{display:grid;grid-template-columns:1.25fr .75fr;gap:64px;align-items:center}
+.st-intro .lead{max-width:none}
+.st-intro-img{margin:0;justify-self:end;width:100%;max-width:420px}
+.st-intro-img img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.35);border-top:3px solid var(--gold)}
+@media (max-width:960px){.st-intro{grid-template-columns:1fr;gap:32px}.st-intro-img{justify-self:start;max-width:520px}}
