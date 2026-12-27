@@ -460,3 +460,13 @@ ol.steps li::marker{font-family:var(--H);font-weight:700;color:var(--gold-d)}
 .st-band:before{display:none}
 .st-band .wrap{display:block}
 .st-band-card{max-width:none;padding:30px 26px}}
+
+/* Marketing: service footnote + FAQ */
+.svc-note{max-width:980px;color:var(--muted)}
+.faq{max-width:860px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:6px;margin-bottom:12px;padding:0 24px}
+.faq summary{cursor:pointer;list-style:none;padding:20px 32px 20px 0;font-weight:700;color:var(--navy);position:relative;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:0;top:15px;font-size:26px;color:var(--gold);font-weight:400}
+.faq details[open] summary:after{content:"\2013"}
+.faq details p{margin:0 0 20px;color:var(--muted);line-height:1.7}
