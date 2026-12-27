@@ -437,3 +437,13 @@ ol.steps li::marker{font-family:var(--H);font-weight:700;color:var(--gold-d)}
 .st-intro-img{margin:0;justify-self:end;width:100%;max-width:420px}
 .st-intro-img img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.35);border-top:3px solid var(--gold)}
 @media (max-width:960px){.st-intro{grid-template-columns:1fr;gap:32px}.st-intro-img{justify-self:start;max-width:520px}}
+
+/* SiteTech: leadership note + qualification standard */
+.st-lead{border-left:3px solid var(--gold);padding:4px 0 4px 18px}
+.st-lead .lbl{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8a6a10}
+.st-lead p{margin:0;line-height:1.6;color:var(--navy)}
+.st-lead .meta{margin-top:6px;font-size:14px;color:var(--muted)}
+.st-standard .std{border-top:3px solid var(--gold);padding-top:22px}
+.st-standard .std .n{display:block;font-family:"Montserrat",sans-serif;font-weight:700;font-size:15px;color:var(--gold);letter-spacing:.08em;margin-bottom:10px}
+.st-standard .std h3{margin:0 0 8px;font-size:20px;color:var(--navy)}
+.st-standard .std p{margin:0;line-height:1.65;color:var(--muted)}
