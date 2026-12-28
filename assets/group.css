@@ -475,3 +475,7 @@ ol.steps li::marker{font-family:var(--H);font-weight:700;color:var(--gold-d)}
 .home-lead{border-top:1px solid rgba(255,248,231,.22);padding-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px}
 .home-lead p{margin:0;color:var(--cream);font-size:16px;flex-basis:100%}
 .home-lead p strong{color:var(--gold-s)}
+
+/* Marketing: secondary "sample deliverable" button (navy on cream, high contrast) */
+.btn.btn-sample{display:block;margin-top:10px;background:#FFF8E7;border-color:#1B2A4A;color:#1B2A4A;font-size:14px;padding:11px 16px}
+.btn.btn-sample:hover{background:#1B2A4A;color:#FFF8E7}
