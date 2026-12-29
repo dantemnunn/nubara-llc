@@ -518,3 +518,7 @@ ol.steps li::marker{font-family:var(--H);font-weight:700;color:var(--gold-d)}
 .pk-four .pk .btn{margin-top:14px;padding:11px 14px;font-size:14px}
 .pk-four .pk .btn.btn-sample{margin-top:8px;font-size:12.5px;padding:9px 10px}
 .pk-four .pk .fine{font-size:11.5px}
+/* SiteTech: three service cards, balanced (Dec 29 2026) */
+.svc4.svc3{max-width:1120px;margin-left:auto;margin-right:auto;gap:22px}
+.svc4.svc3 .stcard{padding:32px 28px}
+.svc4.svc3 + p{max-width:1120px;margin-left:auto;margin-right:auto}
