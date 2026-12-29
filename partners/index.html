@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://www.nubaragroup.com/assets/logo-navy.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/montserrat-var.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/assets/group.css?v=20261228a">
+  <link rel="stylesheet" href="/assets/group.css?v=20261228b">
 </head>
 <body>
 <main id="main">
@@ -45,7 +45,12 @@
     <div class="step light"><span class="n">03</span><h3>Get paid</h3><p>Every commission is held <span data-pp="hold">30 days</span> (protects against refunds), then paid monthly once NUBARA approves it.</p></div>
   </div>
   <p class="eyebrow mt-l" style="margin-bottom:0">What you can earn</p>
-  <div class="pp-earn" id="pp-earn" style="margin-top:18px"></div>
+  <div class="pp-earn" id="pp-earn" style="margin-top:18px">
+    <div class="pp-pkg pp-simple"><div class="name">One-Time Services</div><div class="you"><span data-pp="rate">20%</span></div><p class="sub">of what your referral pays</p></div>
+    <div class="pp-pkg pp-simple"><div class="name">Monthly Growth Plans</div><div class="you"><span data-pp="rate">20%</span></div><p class="sub">of the setup fee</p></div>
+    <div class="pp-pkg pp-simple"><div class="name">Complete Growth</div><div class="you txt">Our highest payout</div><p class="sub">Custom plans earn the largest referral reward</p></div>
+  </div>
+  <p class="pp-confirm">Exact payout is confirmed when your referral signs up. Questions? <a href="mailto:partners@nubaragroup.com">partners@nubaragroup.com</a></p>
   <div class="notice"><p class="lbl">PROGRAM DETAILS</p><p>Founding Partner rate. Paid once per new client (on monthly plans, 20% of the setup fee; Complete Growth pays at least $300) when they use your code. Refunds don&#8217;t earn a commission; if a paid referral is refunded, it comes out of your next payout. Tell people you may earn a reward. No spam or fake reviews. NUBARA approves all partners.</p></div>
 </div></section>
 <section class="bg-white"><div class="split">
@@ -122,14 +127,7 @@ var PP = {
   basis: "client's first purchase",
   hold: "30 days",
   payout: "monthly",
-  packages: [
-    { name: "Visibility Kickstart", price: 149 },
-    { name: "Google Listing Fix", price: 199 },
-    { name: "One-Page Website", price: 399 },
-    { name: "Starter (monthly)", price: 199, label: "Setup fee $199" },
-    { name: "Growth (monthly)", price: 499, label: "Setup fee $499" },
-    { name: "Complete Growth Package", label: "20% of setup fee", earnText: "At least $300" }
-  ]
+  packages: []
 };
 /* ============================================================================ */
 (function () {

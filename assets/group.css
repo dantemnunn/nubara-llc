@@ -491,3 +491,10 @@ ol.steps li::marker{font-family:var(--H);font-weight:700;color:var(--gold-d)}
 @media (max-width:700px){.pk-monthly.pk-four{grid-template-columns:1fr}.pk-four .feat{grid-column:auto}}
 .pk.has-badge{position:relative}
 .pk-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#1B2A4A;color:#FFF8E7;border:1px solid #1B2A4A;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.pp-simple{padding:28px 26px}
+.pp-simple .name{font-family:var(--H);font-size:17px;color:#FFF8E7}
+.pp-simple .you{font-size:44px;margin-top:16px}
+.pp-simple .you.txt{font-size:26px;line-height:1.2}
+.pp-simple .sub{margin:10px 0 0;font-size:15px;line-height:1.5;color:rgba(255,248,231,.85)}
+.pp-confirm{text-align:center;margin:22px auto 0;color:var(--navy);font-size:15px}
+.pp-confirm a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:3px}
