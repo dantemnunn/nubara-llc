@@ -296,13 +296,13 @@ p{margin:0}
 .who-list li::after{content:"\2192";color:var(--st)}
 
 /* founder */
-.founder{max-width:960px;margin:0 auto}
-.founder blockquote{margin:0;padding-left:40px;border-left:3px solid var(--gold)}
-.founder blockquote p{font-family:var(--H);font-weight:400;font-size:20px;line-height:1.6;color:var(--navy)}
-.founder blockquote p+p{margin-top:22px}
-.founder blockquote p:first-child{font-weight:500;font-size:24px}
-.founder .sig{margin:30px 0 0 43px}
-.founder .sig strong{display:block;font-family:var(--H);font-weight:600;font-size:22px}
+.founder{max-width:780px;margin:0 auto}
+.founder blockquote{margin:0;padding-left:32px;border-left:3px solid var(--gold)}
+.founder blockquote p{font-family:var(--H);font-weight:400;font-size:17px;line-height:1.65;color:var(--navy)}
+.founder blockquote p+p{margin-top:16px}
+.founder blockquote p:first-child{font-weight:500;font-size:19px}
+.founder .sig{margin:24px 0 0 35px}
+.founder .sig strong{display:block;font-family:var(--H);font-weight:600;font-size:19px}
 .founder .sig span{display:block;margin-top:4px;font-size:15px;font-weight:600;letter-spacing:.04em;color:var(--gold-d)}
 
 /* partner earnings (filled by the Partner Program script) */
@@ -384,7 +384,7 @@ p{margin:0}
   .contact-grid h2{font-size:34px}
   .stcard{padding:26px 22px}.stcard h3{font-size:21px}
   .founder blockquote{padding-left:20px}
-  .founder blockquote p{font-size:17px}.founder blockquote p:first-child{font-size:19px}
+  .founder blockquote p{font-size:16px}.founder blockquote p:first-child{font-size:17.5px}
   .founder .sig{margin-left:23px}
   .report{padding:22px}.report .big{font-size:60px}
   .site-foot{padding:56px 0 32px}
