@@ -498,8 +498,6 @@ ol.steps li::marker{font-family:var(--H);font-weight:700;color:var(--gold-d)}
 .pp-simple .sub{margin:10px 0 0;font-size:15px;line-height:1.5;color:rgba(255,248,231,.85)}
 .pp-confirm{text-align:center;margin:22px auto 0;color:var(--navy);font-size:15px}
 .pp-confirm a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.sp-band{padding:64px 0}
-.sp-band-in{display:flex;align-items:center;justify-content:space-between;gap:32px;background:#FFF8E7;border:1px solid #E4DCC4;border-left:4px solid #1B2A4A;border-radius:6px;padding:32px 36px}
-.sp-band-in .h2{margin:4px 0 8px}.sp-band-in .lead{margin:0;max-width:640px}
-.sp-band-in .btn{flex:none}
-@media (max-width:760px){.sp-band-in{flex-direction:column;align-items:flex-start;padding:26px 22px}.sp-band-in .btn{width:100%;text-align:center}}
+/* Top menu with Industrial Supply: keep on one row on laptops/iPad landscape (Dec 29 2026) */
+@media (min-width:961px) and (max-width:1320px){.nav{gap:6px 18px;font-size:14px;flex-wrap:nowrap}.nav .btn-check{padding:10px 14px;font-size:13.5px;margin-left:2px}}
+@media (min-width:961px) and (max-width:1060px){.nav{gap:6px 14px;font-size:13.5px}.brand img{max-width:170px;height:auto}}
