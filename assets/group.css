@@ -561,3 +561,4 @@ ol.steps li::marker{font-family:var(--H);font-weight:700;color:var(--gold-d)}
 @media (max-width:1000px){.pk-path3{grid-template-columns:1fr;max-width:560px}.pk-path2{max-width:none}}
 @media (max-width:700px){.pk-path2{grid-template-columns:1fr}.pk-single-row,.pk-single-cta{flex-direction:column;align-items:flex-start}.pk-single-row .btn{width:100%;text-align:center}}
 .pk.feat .d{color:rgba(255,248,231,.85)}
+.foot-serve{margin-top:48px;display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:var(--cream)}.foot-serve svg{color:var(--gold);flex:none}.foot-serve+.foot-bottom{margin-top:20px}
